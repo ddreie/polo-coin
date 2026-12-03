@@ -43,7 +43,7 @@ export default function About() {
       <Section tone="cream" id="team" title="The team" intro="Six students at the University of Zurich, working in three pairs.">
         <TeamMedals />
         <p className="muted">
-          Seminar “FinTech &amp; InsurTech – Digitalization of the Financial Services Industry”, Swiss FinTech Innovation Lab,
+          Seminar “FinTech &amp; InsurTech – Digitization of the Financial Services Industry”, Swiss FinTech Innovation Lab,
           University of Zurich, autumn semester 2026. Lecturer: Prof. Dr. Thomas Puschmann.
         </p>
       </Section>
