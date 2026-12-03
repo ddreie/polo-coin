@@ -52,7 +52,7 @@ export default function Brand() {
           <p style={{ fontSize: '2.5rem', fontWeight: 700 }}>Headline 40</p>
           <p style={{ fontSize: '1.75rem', fontWeight: 700 }}>Section 28</p>
           <p style={{ fontSize: '1rem' }}>Body 16/24 – Pay your polo team in Argentina the same minute.</p>
-          <p className="eyebrow">Eyebrow 12, uppercase, tracked</p>
+          <p className="eyebrow">Label 15, bold, sentence case</p>
         </div>
       </Section>
 

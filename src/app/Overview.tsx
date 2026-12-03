@@ -70,7 +70,7 @@ export default function Overview() {
 function Todos() {
   const { account, requests } = useWallet();
   const { toPay, toExamine, toAccept, toDecide, waiting, bonusWaiting, toReview, heldMine } = useTodos();
-  const { t } = useT();
+  const { t, lang } = useT();
   const mine = requests.filter((r) => r.status === 'open' && r.requester_id === account.id);
   const nothing = !toPay.length && !toExamine.length && !toAccept.length && !toDecide.length && !toReview.length && !heldMine.length && !waiting.length && !bonusWaiting.length && !mine.length;
 
@@ -113,7 +113,7 @@ function Todos() {
         return (
           <div key={`bw${b.id}`} className={confirm ? 'todo' : 'todo todo-quiet'}>
             <div><strong>{t('Win bonus')}: {b.match}</strong>
-              <small>PC {money(b.amount)} locked for {b.player_name} · {confirm
+              <small>{t('PC {x} locked for {name}', { x: money(b.amount), name: b.player_name ?? '' })} · {confirm
                 ? t('{name} asked to cancel the bonus', { name: b.cancel_requested_by_name ?? '' })
                 : b.cancel_requested_by ? t('Cancellation requested') : t('Waiting for the result')}</small></div>
             <Link className={confirm ? 'btn btn-accent btn-small' : undefined} to="/app/escrow?type=bonus">{confirm ? t('Review') : t('Contracts')}</Link>
@@ -133,7 +133,7 @@ function Todos() {
 
 function RequestRow({ r, incoming }: { r: PayRequest; incoming?: boolean }) {
   const { token, account } = useWallet();
-  const { t } = useT();
+  const { t, lang } = useT();
   const { busy, error, run } = useSubmit();
   const pay = () => run(async () => {
     const t0 = performance.now();
@@ -150,7 +150,7 @@ function RequestRow({ r, incoming }: { r: PayRequest; incoming?: boolean }) {
     <div className={`todo${incoming ? '' : ' todo-quiet'}`}>
       <div>
         <strong>{incoming ? t('{name} asks you for', { name: r.requester_name }) : t('You asked {name} for', { name: r.payer_name })} PC {money(r.amount)}</strong>
-        <small>{r.memo ?? 'Payment request'} · {timeAgo(r.created_at)}</small>
+        <small>{r.memo ?? 'Payment request'} · {timeAgo(r.created_at, lang)}</small>
         {short && <small className="warn">Not enough PC. <Link to="/app/pay?tab=buy">{t('Buy PC')}</Link> first.</small>}
         {error && <small className="form-error">{error}</small>}
       </div>

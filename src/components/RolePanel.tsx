@@ -5,6 +5,7 @@ import { toast } from './Toast';
 import { money, money0, SWIFT, wireCost } from '../format';
 import { useSession } from '../session';
 import { useWallet } from '../wallet';
+import { useT } from '../i18n';
 
 /** Key figures for the logged-in role, next to the to-do list on the overview. */
 export default function RolePanel() {
@@ -34,18 +35,19 @@ function Figures({ items }: { items: [string, string, string?][] }) {
 
 function Patron() {
   const { account, txs } = useWallet();
+  const { t } = useT();
   const sent = txs.filter((t) => (t.kind === 'transfer' || t.kind === 'lock') && t.from_id === account.id);
   const vol = sent.reduce((s, t) => s + t.amount, 0);
   const fees = txs.filter((t) => t.kind === 'mint' && t.to_id === account.id).reduce((s, t) => s + t.fee, 0);
   const saved = sent.reduce((s, t) => s + t.amount * wireCost(t.amount), 0) - fees;
   return (
     <section className="panel role">
-      <h2>Your season so far</h2>
+      <h2>{t('Your season so far')}</h2>
       <Figures items={[
-        ['Payments sent', String(sent.length)],
-        ['Volume paid', `PC ${money0(vol)}`],
-        ['Fees paid (1% on purchases)', `USD ${money(fees)}`],
-        ['Saved vs. bank wire', `USD ${money0(Math.max(0, saved))}`, 'Bank wire from a franc, euro or pound account, midpoint of the range in the seminar paper (3.4–6.6%)'],
+        [t('Payments sent'), String(sent.length)],
+        [t('Volume paid'), `PC ${money0(vol)}`],
+        [t('Fees paid (1% on purchases)'), `USD ${money(fees)}`],
+        [t('Saved vs. bank wire'), `USD ${money0(Math.max(0, saved))}`, t('Bank wire from a franc, euro or pound account, midpoint of the range in the seminar paper (3.4–6.6%)')],
       ]} />
     </section>
   );
@@ -53,18 +55,19 @@ function Patron() {
 
 function Receiver() {
   const { account, txs } = useWallet();
+  const { t } = useT();
   const got = txs.filter((t) => (t.kind === 'transfer' || t.kind === 'release') && t.to_id === account.id);
   const title = account.role === 'pro' ? 'Your earnings' : account.role === 'groom' ? 'Your wages' : 'Your sales';
   const vol = got.reduce((s, t) => s + t.amount, 0);
   const out = txs.filter((t) => t.kind === 'redeem' && t.from_id === account.id).reduce((s, t) => s + t.amount, 0);
   return (
     <section className="panel role">
-      <h2>{title}</h2>
+      <h2>{t(title)}</h2>
       <Figures items={[
-        ['Payments received', String(got.length)],
-        ['Received in total', `PC ${money0(vol)}`, 'Receiving is always free'],
-        ['Cashed out in USD', `USD ${money0(out)}`],
-        ['Wire days avoided', got.length ? `${got.length * SWIFT.daysLow}–${got.length * SWIFT.daysHigh}` : '0', 'Compared with receiving each payment by bank wire'],
+        [t('Payments received'), String(got.length)],
+        [t('Received in total'), `PC ${money0(vol)}`, t('Receiving is always free')],
+        [t('Cashed out in USD'), `USD ${money0(out)}`],
+        [t('Wire days avoided'), got.length ? `${got.length * SWIFT.daysLow}–${got.length * SWIFT.daysHigh}` : '0', t('Compared with receiving each payment by bank wire')],
       ]} />
     </section>
   );
@@ -72,18 +75,18 @@ function Receiver() {
 
 function Vet() {
   const { account, escrows } = useWallet();
+  const { t } = useT();
   const mine = escrows.filter((e) => e.vet_id === account.id);
   return (
     <section className="panel role">
-      <h2>Examinations</h2>
+      <h2>{t('Examinations')}</h2>
       <Figures items={[
-        ['Waiting for you', String(mine.filter((e) => e.status === 'locked' && e.accepted_at).length)],
-        ['Reported', String(mine.filter((e) => e.vet_passed !== null).length),
-          `${mine.filter((e) => e.vet_passed === true).length} passed, ${mine.filter((e) => e.vet_passed === false).length} failed`],
-        ['Missed deadlines', String(mine.filter((e) => e.refund_reason === 'expired' && e.accepted_at).length), 'No report within 14 days'],
+        [t('Waiting for you'), String(mine.filter((e) => e.status === 'locked' && e.accepted_at).length)],
+        [t('Reported'), String(mine.filter((e) => e.vet_passed !== null).length),
+          t('{p} passed, {f} failed', { p: mine.filter((e) => e.vet_passed === true).length, f: mine.filter((e) => e.vet_passed === false).length })],
+        [t('Missed deadlines'), String(mine.filter((e) => e.refund_reason === 'expired' && e.accepted_at).length), t('No report within 14 days')],
       ]} />
-      <p className="hint">Your report is the trigger of the smart contract: “passed” pays the seller, “failed” refunds the buyer.
-        These figures are your public track record: buyers and sellers see them when they choose or accept a vet. <Link to="/app/escrow">Open escrows</Link></p>
+      <p className="hint">{t('Your report is the trigger of the smart contract: “passed” pays the seller, “failed” refunds the buyer. These figures are your public track record: buyers and sellers see them when they choose or accept a vet.')} <Link to="/app/escrow">{t('Open escrows')}</Link></p>
     </section>
   );
 }
@@ -106,19 +109,20 @@ function Organizer() {
 
 function Bank() {
   const { account, txs, stats } = useWallet();
+  const { t } = useT();
   const red = txs.filter((t) => t.kind === 'redeem');
   const vol = red.reduce((s, t) => s + t.amount, 0);
   const share = stats?.bank_share ?? 0.5;
   return (
     <section className="panel role">
-      <h2>Payout partner desk</h2>
+      <h2>{t('Payout partner desk')}</h2>
       <Figures items={[
-        ['Cash-outs processed', String(red.length)],
-        ['USD paid out', `USD ${money0(vol)}`],
-        ['Fee income', `USD ${money(account.usd)}`, `${share * 100}% of the 1% purchase fee, for currency conversion`],
-        ['Transactions on the network', String(txs.length)],
+        [t('Cash-outs processed'), String(red.length)],
+        [t('USD paid out'), `USD ${money0(vol)}`],
+        [t('Fee income'), `USD ${money(account.usd)}`, t('{s}% of the 1% purchase fee, for currency conversion', { s: share * 100 })],
+        [t('Transactions on the network'), String(txs.length)],
       ]} />
-      <p className="hint">As the payout partner you see every transaction for AML monitoring and review KYC applications from Argentina.</p>
+      <p className="hint">{t('As the payout partner you see every transaction for AML monitoring and review KYC applications from Argentina.')}</p>
     </section>
   );
 }

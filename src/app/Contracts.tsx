@@ -97,7 +97,7 @@ function BonusSection() {
 
 function BonusCard({ b }: { b: Bonus }) {
   const { token, account } = useWallet();
-  const { t } = useT();
+  const { t, lang } = useT();
   const { busy, error, run } = useSubmit();
   const isOrg = b.organizer_id === account.id && account.kyc === 'verified';
   const isPatron = b.patron_id === account.id && account.kyc === 'verified';
@@ -140,7 +140,7 @@ function BonusCard({ b }: { b: Bonus }) {
       </dl>
       <p className="escrow-meta muted">
         {b.status === 'locked'
-          ? <>{asked ? t('{name} asked to cancel the bonus', { name: b.cancel_requested_by_name ?? '' }) : t('Waiting for the result')} · locked {timeAgo(b.created_at)}</>
+          ? <>{asked ? t('{name} asked to cancel the bonus', { name: b.cancel_requested_by_name ?? '' }) : t('Waiting for the result')} · {t('locked')} {timeAgo(b.created_at, lang)}</>
           : <>{b.won === true ? t('Match won') : b.won === false ? t('Match lost') : t('Cancelled by patron and player')} · settled {b.settled_at ? timeAgo(b.settled_at) : ''}
               {b.settle_hash && <> · tx <code title={b.settle_hash}>{shortHash(b.settle_hash)}</code></>}</>}
       </p>
