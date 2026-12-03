@@ -8,25 +8,26 @@ const MARKET = [
   ['Argentine professionals', 'Receive fees for the seasons abroad', '280–1,400', 'players, 560–2,800 contracts a year'],
   ['Breeders', 'Sell polo horses abroad', '≈ 400', 'association members, 2,441 polo horses exported in 2023 (USD 13.1 m)'],
   ['Grooms', 'Receive wages and send savings home', '840–2,800', 'abroad, sending USD 7.6–25 m home a year'],
+  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'quantified volume of horses and grooms: USD 21–46 m a year'],
 ];
 
 const CANVAS: { area: string; title: string; items: string[] }[] = [
-  { area: 'kp', title: 'Key partners', items: ['Custodian bank (reserve)', 'European partner banks (conversion)', 'Argentine payout partner', 'Blockchain infrastructure', 'Associations, clubs, tournament organisers', 'Veterinarians'] },
+  { area: 'kp', title: 'Key partners', items: ['Custodian bank (reserve)', 'European partner banks (conversion)', 'Argentine payout partner (PSAV)', 'Blockchain infrastructure', 'Associations, clubs, tournament organisers', 'Veterinarians'] },
   { area: 'ka', title: 'Key activities', items: ['Issuing and redeeming coins', 'KYC and AML checks', 'Reserve management', 'App and smart contracts', 'Community building'] },
   { area: 'kr', title: 'Key resources', items: ['Licences: FINMA (Switzerland), MiCA (EU)', 'USD reserve', 'Wallet and contract platform', 'Network in the polo community'] },
-  { area: 'vp', title: 'Value propositions', items: ['1% instead of 3.4–6.6%', 'Seconds instead of days, 24/7', 'Full cost known up front', 'Escrow for horse purchases', 'Win bonus paid automatically'] },
+  { area: 'vp', title: 'Value propositions', items: ['1% instead of 3.4–6.6%', 'Minutes instead of days, 24/7', 'Full cost known up front', 'Escrow for horse purchases', 'Win bonus paid automatically'] },
   { area: 'cr', title: 'Customer relationships', items: ['Personal onboarding for patrons', 'Self-service app, in Spanish for recipients', 'Community and referrals'] },
   { area: 'ch', title: 'Channels', items: ['Tournaments: St. Moritz, Gstaad, Sotogrande, Palermo', 'Clubs and associations', 'App and website'] },
-  { area: 'cs', title: 'Customer segments', items: ['Payers: patrons in CH, EU, UK, US', 'Recipients: professionals, breeders, grooms'] },
-  { area: 'co', title: 'Cost structure', items: ['Compliance and licensing', 'Technology', 'Revenue share with partner banks', 'Tournament marketing', 'Staff'] },
-  { area: 'rs', title: 'Revenue streams', items: ['1% purchase fee, shared with partner banks', 'Interest on the reserve, about 2.9% a year per dollar'] },
+  { area: 'cs', title: 'Customer segments', items: ['Payers: patrons in Switzerland and the EU, later the UK and the US', 'Recipients: professionals, breeders, grooms'] },
+  { area: 'co', title: 'Cost structure', items: ['Compliance and licensing', 'Technology', 'Conversion spread of the European banks', 'Tournament marketing and staff', 'Fixed costs of about CHF 500,000 a year'] },
+  { area: 'rs', title: 'Revenue streams', items: ['1% purchase fee, half of it to the payout partner', 'Interest on the reserve, about 2.9% a year per dollar'] },
 ];
 
 const COMPETITORS = ['Bank wire (SWIFT)', 'Wise', 'Stablecoins via exchange', 'Polo Coin'];
 const COMPARE: [string, string[]][] = [
   ['Cost', ['3.4–6.6%', 'low', 'depends on exchanges', '1% once']],
-  ['Arrives', ['1–3 days', 'up to 3 days', 'minutes', 'seconds']],
-  ['Paid out in', ['USD', 'pesos only', 'USD stablecoin', 'USD via local partner']],
+  ['Arrives', ['1–3 days', 'up to 3 days', 'minutes', 'minutes']],
+  ['Paid out in', ['USD', 'pesos only', 'USD stablecoin', 'USD via payout partner']],
   ['Amount limit', ['none', 'USD 18,000 a month', 'depends on exchange', 'none after KYC']],
   ['Escrow for horses', ['no', 'no', 'no', 'yes']],
   ['Identified users', ['yes', 'yes', 'partly', 'yes, every wallet']],
@@ -34,30 +35,31 @@ const COMPARE: [string, string[]][] = [
 ];
 
 const SWOT = [
-  { key: 's', title: 'Strengths', items: ['Clear cost and time advantage', 'Founders rooted in the polo community', 'Full backing and identified wallets', 'Escrow as unique selling point', 'Free to receive'] },
-  { key: 'w', title: 'Weaknesses', items: ['Small core market', 'Dependence on a few partner banks', 'Chicken-and-egg problem of a two-sided platform', 'No track record yet'] },
-  { key: 'o', title: 'Opportunities', items: ['Stablecoins are 61.8% of crypto volume in Argentina', 'More legal certainty: Swiss FinIA revision, US GENIUS Act', 'G20 targets for cheaper, faster payments', 'Other equestrian sports and corridors'] },
-  { key: 't', title: 'Threats', items: ['High compliance costs', 'Faster SWIFT gpi, expanding Wise', 'Cheaper established stablecoins', 'Volatile Argentine FX rules', 'Falling interest rates'] },
+  { key: 's', title: 'Strengths', items: ['1% all-inclusive fee, conversion and redemption included', 'Payout in US dollars, transfers within minutes and 24/7', 'Escrow and win bonus designed for polo', 'Supervised issuer, identified wallets, transparent reserve'] },
+  { key: 'w', title: 'Weaknesses', items: ['Core polo market below the break-even volume', 'Dependence on a few partners, above all the payout partner', 'Own licences still to be obtained, no track record', 'Chicken-and-egg problem of a two-sided payment network'] },
+  { key: 'o', title: 'Opportunities', items: ['High demand for dollar instruments in Argentina', 'More legal certainty through FinIA, MiCA and the GENIUS Act', 'Argentine banks as direct partners once the BCRA lifts its ban', 'Further payments, corridors and equestrian sports'] },
+  { key: 't', title: 'Threats', items: ['Delay of the FinIA revision and thus of the Swiss licence', 'Falling US interest rates reduce the interest income', 'Run on the reserve if many holders redeem at once', 'Key patrons or clubs reject Polo Coin, and the network effect turns negative'] },
 ];
 
 const TOWS = [
   ['SO', 'Use the high stablecoin acceptance in Argentina: free receipt and Spanish onboarding build the receiving side first.'],
   ['WO', 'Treat the small core market as a beachhead and expand to player fees, other equestrian sports and new corridors.'],
   ['ST', 'Set escrow and community roots against cheaper generic stablecoins and Wise.'],
-  ['WT', 'Work with several partner banks, so that no single partner can stop the conversion or the redemption.'],
+  ['WT', 'Work with more than one bank and keep a second payout partner ready, so that no single partner can stop the conversion or the redemption.'],
 ];
 
 const MAP = [
   ['1 Introduction: problem, market, stakeholders', '/solutions', 'Solutions'],
   ['2.1 Blockchain and distributed ledger technology', '/explorer', 'Ledger with hash chain'],
   ['2.2 Stablecoins: reserve and run risk', '/transparency', 'Proof of reserves and stress test'],
-  ['3 Business model: cost advantage and revenue', '/pricing', 'Pricing, cost and break-even calculators'],
+  ['3.3 Value proposition: cost advantage', '/pricing', 'Pricing and cost calculator'],
+  ['3.6 Cost structure and break-even', '/pricing#break-even', 'Break-even calculator'],
   ['4.1 Participants and payment process', '/login', 'Demo accounts for every role'],
   ['4.2 Smart contracts: escrow, win bonus', '/escrow', 'Escrow'],
   ['4.3 Compliance and transparency', '/security', 'Transaction monitoring'],
   ['4.4 Prototype and real implementation', '/security', 'Prototype and production'],
   ['5 Regulatory and legal framework', '/security', 'Who regulates what'],
-  ['6 Competitor analysis', '/pricing', 'Cost comparison'],
+  ['6 Competitor analysis and SWOT', '/case#swot', 'Comparison and SWOT'],
   ['7 Roadmap and outlook', '/about#roadmap', 'Roadmap and seasons'],
 ];
 
@@ -65,7 +67,7 @@ export default function Case() {
   const goToStep = useGoToStep();
   const tour = () => { startTour(); goToStep(0); };
   return (
-    <Notes ids={['paper', 'infocampo2026', 'osterwalder2010', 'helms2010']}>
+    <Notes ids={['infocampo2026', 'osterwalder2010']}>
       <PageHero eyebrow="The case" title="Polo Coin in five minutes"
         lede="The seminar paper and this prototype are one piece of work. Here is the argument of the paper, with a link to the place in the demo where you can see each part working.">
         <button className="btn btn-accent" onClick={tour}>Start the guided demo</button>
@@ -121,10 +123,9 @@ export default function Case() {
             ))}</tbody>
           </table>
         </div>
-        <p className="muted small">A polo-specific token was launched before (Chukker Polo Token, 2022), but as a tradable metaverse token, not as a fully backed means of payment.</p>
       </Section>
 
-      <Section id="swot" title={<><span className="sec-n">5</span>SWOT and strategy</>} intro={<>A SWOT only pays off when strategies follow from it, so each quadrant pair below leads to one move.<Cite id="helms2010" /></>}>
+      <Section id="swot" title={<><span className="sec-n">5</span>SWOT and strategy</>} intro="A SWOT only pays off when strategies follow from it, so each quadrant pair below leads to one move.">
         <div className="swot">
           {SWOT.map((q) => (
             <div key={q.key} className={`swot-q swot-${q.key}`}>

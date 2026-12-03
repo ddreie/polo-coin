@@ -39,7 +39,7 @@ export function MonitoringReview({ token, account }: { token: string; account: A
       </div>
       <p className="muted kyc-scope">
         Almost every payment settles in seconds. Only payments that match a risk pattern are held here until
-        {isTreasury ? ' you or the partner bank release' : ' you or the treasury release'} them or send them back.
+        {isTreasury ? ' you or the payout partner release' : ' you or the treasury release'} them or send them back.
         The sender only sees that a routine check is running, not why.
       </p>
       <ul className="aml-rules">

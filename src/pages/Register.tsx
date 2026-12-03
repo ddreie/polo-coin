@@ -43,7 +43,7 @@ export default function Register() {
           <h1>Open a Polo Coin account</h1>
           <p>
             Polo Coin has no anonymous wallets. After you sign up, your account is <strong>pending</strong> until
-            the identity check (KYC) is done: the Polo Coin Treasury reviews every applicant, and the partner bank
+            the identity check (KYC) is done: the Polo Coin Treasury reviews every applicant, and the payout partner
             Banco Pampa Sur reviews applicants from Argentina. Until then you can log in, but not buy, send or receive PC.
           </p>
           <p>

@@ -149,7 +149,7 @@ async function opRedeem(s: State, acc: Stored, amount: number) {
   acc.pc = round2(acc.pc - amt);
   acc.usd = round2(acc.usd + amt);
   s.reserve = round2(s.reserve - amt);
-  return append(s, 'redeem', acc.id, byRole(s, 'bank').id, amt, 0, 'PC burned, USD paid out by partner bank');
+  return append(s, 'redeem', acc.id, byRole(s, 'bank').id, amt, 0, 'PC burned, USD paid out by payout partner');
 }
 
 /** Vet report deadline: without a report the escrow refunds the buyer (same as polo.config.escrow_days). */
@@ -285,7 +285,7 @@ async function seed(): Promise<State> {
       await mk(1, 'patron', 'James Whitfield', 'patron', 'Team Blue Oak', 'United Kingdom', 250000),
       await mk(2, 'pro', 'Facundo Ríos', 'pro', '7-goal professional', 'Argentina', 0),
       await mk(3, 'breeder', 'Estancia La Aurora', 'breeder', 'Polo pony breeder', 'Argentina', 0),
-      await mk(4, 'bank', 'Banco Pampa Sur', 'bank', 'Partner bank (fictional)', 'Argentina', 0),
+      await mk(4, 'bank', 'Banco Pampa Sur', 'bank', 'Payout partner (fictional)', 'Argentina', 0),
       await mk(5, 'admin', 'Polo Coin Treasury', 'admin', 'Issuer & reserve manager', 'Switzerland', 0),
       { ...await mk(6, 'vet', 'Dr. Lucía Ferrer', 'vet', 'Equine vet, Pilar (fictional)', 'Argentina', 0),
         licence_no: 'MP 3307 (fictional)', licence_authority: 'Provincial veterinary register, Buenos Aires',
@@ -300,7 +300,7 @@ async function seed(): Promise<State> {
       { ...await mk(12, 'tomas', 'Dr. Tomás Iriarte', 'vet', 'Equine clinic, Cañuelas (fictional)', 'Argentina', 0, 'pending', 50),
         licence_no: 'MP 5172 (fictional)', licence_authority: 'Provincial veterinary register, Buenos Aires',
         insurer: 'Seguros del Plata (fictional)', independence_declared_at: new Date(Date.now() - 50 * 60000).toISOString() },
-      // Transfers under compliance review sit here until the partner bank or treasury decides.
+      // Transfers under compliance review sit here until the payout partner or treasury decides.
       { ...await mk(13, 'compliance', 'Polo Coin Compliance Hold', 'contract', 'Held for AML review', 'Switzerland', 0),
         wallet: '0x' + (await sha256('compliance-hold')).slice(0, 40) },
     ],
@@ -419,7 +419,7 @@ function publicAccount(s: State, a: Stored): Account {
   const { password: _pw, created_at: _c, kyc_by, frozen_by: _fb, frozen_reason: _fr, ...rest } = a;
   return { ...rest, kyc_by_name: byId(s, kyc_by)?.display_name ?? null };
 }
-/** Treasury reviews everyone, the partner bank reviews applicants from Argentina. */
+/** Treasury reviews everyone, the payout partner reviews applicants from Argentina. */
 function canReview(r: Stored, a: Stored) {
   return !['bank', 'admin', 'organizer', 'contract'].includes(a.role)
     && (r.role === 'admin' || (r.role === 'bank' && a.country === 'Argentina' && a.role !== 'vet'));
@@ -457,11 +457,11 @@ export function createLocalApi(): Api {
   }
   const delay = () => new Promise((r) => setTimeout(r, 120));
   /** Run an operation and persist the state only if it succeeded (like a DB transaction). */
-  /** Like tx, for reviewers (partner bank, treasury). */
+  /** Like tx, for reviewers (payout partner, treasury). */
   async function staffTx<T>(token: string, fn: (s: State, acc: Stored) => Promise<T>) {
     await delay();
     const { s, acc } = await auth(token);
-    if (acc.role !== 'admin' && acc.role !== 'bank') throw new Error('Only the partner bank and the treasury review held payments.');
+    if (acc.role !== 'admin' && acc.role !== 'bank') throw new Error('Only the payout partner and the treasury review held payments.');
     const backup = JSON.stringify(s);
     try { const r = await fn(s, acc); save(s); return r; } catch (e) { cache = JSON.parse(backup); throw e; }
   }
@@ -580,7 +580,7 @@ export function createLocalApi(): Api {
     },
     async kycQueue(token) {
       const { s, acc } = await auth(token);
-      if (acc.role !== 'admin' && acc.role !== 'bank') throw new Error('Only the treasury and the partner bank review KYC applications.');
+      if (acc.role !== 'admin' && acc.role !== 'bank') throw new Error('Only the treasury and the payout partner review KYC applications.');
       const when = (a: Stored) => a.kyc_at ?? a.created_at;
       return s.accounts
         .filter((a) => canReview(acc, a) && (a.kyc === 'pending' || a.kyc_by !== null))
@@ -599,7 +599,7 @@ export function createLocalApi(): Api {
       const { s, acc } = await auth(token);
       const a = byId(s, id);
       if (!a) throw new Error('Applicant not found.');
-      if (!canReview(acc, a)) throw new Error('You may not review this applicant. The partner bank reviews applicants from Argentina, the treasury reviews everyone and alone checks vets.');
+      if (!canReview(acc, a)) throw new Error('You may not review this applicant. The payout partner reviews applicants from Argentina, the treasury reviews everyone and alone checks vets.');
       if (a.kyc !== 'pending') throw new Error(`${a.display_name} has already been ${a.kyc}.`);
       Object.assign(a, { kyc: approve ? 'verified' : 'rejected', kyc_by: acc.id, kyc_at: now() });
       save(s);
@@ -671,7 +671,7 @@ export function createLocalApi(): Api {
     }),
     async frozen(token) {
       const { s, acc } = await auth(token);
-      if (acc.role !== 'admin' && acc.role !== 'bank') throw new Error('Only the partner bank and the treasury see frozen wallets.');
+      if (acc.role !== 'admin' && acc.role !== 'bank') throw new Error('Only the payout partner and the treasury see frozen wallets.');
       return s.accounts.filter((a) => a.frozen_at).sort((a, b) => b.frozen_at!.localeCompare(a.frozen_at!))
         .map((a): FrozenWallet => ({ id: a.id, display_name: a.display_name, role: a.role, country: a.country, pc: a.pc,
           frozen_at: a.frozen_at!, frozen_reason: a.frozen_reason ?? '', frozen_by_name: byId(s, a.frozen_by ?? null)?.display_name ?? null }));

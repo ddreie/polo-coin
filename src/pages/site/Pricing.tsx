@@ -28,7 +28,7 @@ const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 
 export default function Pricing() {
   return (
-    <Notes ids={['paper', 'wise_b', 'circle2025']}>
+    <Notes ids={['du2026', 'wise_b', 'circle2025']}>
       <PageHero eyebrow="Pricing" title="One fee. 1%. Nothing hidden."
         lede="You pay 1% when you buy Polo Coin. Currency conversion, every payment and the cash-out in Argentina are included.">
         <ButtonLink to="/login" variant="accent">Try it in the demo</ButtonLink>
@@ -41,13 +41,13 @@ export default function Pricing() {
       <Section tone="cream" title="What is included">
         <div className="grid-3">
           <Card title="Buying PC: 1%">
-            <p>Paid once, in your own currency. Covers the conversion into US dollars at near-wholesale rates and the later cash-out. Shared with our partner banks.</p>
+            <p>Paid once, in your own currency. Covers the conversion into US dollars at near-wholesale rates and the later cash-out. Half of it goes to the payout partner in Argentina.</p>
           </Card>
           <Card title="Payments: free">
             <p>Sending and receiving PC costs nothing, however often. Players, breeders and grooms receive the full amount.</p>
           </Card>
           <Card title="Cash-out: free">
-            <p>Exchange PC for US dollars at the partner bank in Argentina, 1:1. Converting dollars into pesos is up to you and costs the same with any provider.</p>
+            <p>Exchange PC for US dollars through the payout partner in Argentina, 1:1. Converting dollars into pesos is up to you and costs the same with any provider.</p>
           </Card>
         </div>
       </Section>
@@ -60,8 +60,8 @@ export default function Pricing() {
       <Section tone="cream" title="How Polo Coin earns money">
         <div className="split">
           <p>
-            Two revenue streams. First, the 1% purchase fee, part of which goes to the partner banks for conversion
-            and payout. Second, interest on the reserve: 70% of it is invested in US Treasury bills with up to 93
+            Two revenue streams. First, the 1% purchase fee, half of which goes to the payout partner. The European banks earn
+            the conversion spread, which Polo Coin pays from its half. Second, interest on the reserve: 70% of it is invested in US Treasury bills with up to 93
             days to maturity. At a yield of about 4.2%, every dollar in the reserve earns roughly 2.9% a year.
             As required by MiCA, this interest is not passed on to coin holders. Circle, the issuer of USDC, earns almost all of its revenue this way.<Cite id="circle2025" />
           </p>
@@ -116,7 +116,7 @@ function Calculator() {
             <td>{a > WISE_LIMIT ? `Not possible above USD ${money0(WISE_LIMIT)} a month` : 'Pesos only'}</td>
           </tr>
           <tr className="row-pc">
-            <td><strong>Polo Coin</strong></td><td className="num"><strong>{pct(PC_FEE)}</strong></td><td className="num"><strong>{money0(a * PC_FEE)}</strong></td><td><strong>Seconds</strong></td><td><strong>USD</strong></td>
+            <td><strong>Polo Coin</strong></td><td className="num"><strong>{pct(PC_FEE)}</strong></td><td className="num"><strong>{money0(a * PC_FEE)}</strong></td><td><strong>Minutes</strong></td><td><strong>USD</strong></td>
           </tr>
         </tbody>
       </table>
@@ -124,12 +124,12 @@ function Calculator() {
       <p className="calc-result">
         {saveHigh > 0
           ? <>On this payment you save <strong>USD {money0(a * saveLow)}–{money0(a * saveHigh)}</strong> ({pct(saveLow)}–{pct(saveHigh)} points) compared with a bank wire.</>
-          : <>From a US dollar account, large payments by bank wire can be cheaper than 1%. Polo Coin still arrives in seconds and offers escrow.</>}
+          : <>From a US dollar account, large payments by bank wire can be cheaper than 1%. Polo Coin still arrives within minutes and offers escrow.</>}
       </p>
       <p className="muted small">
         Bank cost = OUR fee (all charges paid by the sender) + exchange-rate mark-up. {m.note}. Mark-ups exclude wire fees, so real
         bank costs are likely higher. Converting received dollars into pesos adds about 1.7% with any option. Bank fees: fee
-        schedules of Bank of America, Barclays, BBVA, Chase, Deutsche Bank, ING, Lloyds, UBS, UniCredit, 2026.<Cite id="paper" /> Wise limit for
+        schedules of Bank of America, Barclays, BBVA, Chase, Deutsche Bank, ING, Lloyds, UBS, UniCredit, 2026. Mark-ups: Du et al. (2026).<Cite id="du2026" /> Wise limit for
         Argentina: USD 18,000 per month.<Cite id="wise_b" />
       </p>
     </div>

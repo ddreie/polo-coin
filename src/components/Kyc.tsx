@@ -3,17 +3,19 @@ import { api, type Account, type Applicant } from '../api';
 import { Avatar } from './Brand';
 import { toast } from './Toast';
 import { roleLabel, timeAgo } from '../format';
+import { useT } from '../i18n';
 
 export function KycBadge({ kyc }: { kyc: Account['kyc'] }) {
+  const { t } = useT();
   const label = kyc === 'verified' ? 'KYC verified' : kyc === 'pending' ? 'KYC pending' : 'KYC rejected';
-  return <span className={`kyc-badge kyc-${kyc}`}>{label}</span>;
+  return <span className={`kyc-badge kyc-${kyc}`}>{t(label)}</span>;
 }
 
 /** Shown instead of the actions while an account has not passed KYC. */
 export function KycStatus({ account }: { account: Account }) {
   const isVet = account.role === 'vet';
   const reviewer = account.country === 'Argentina' && !isVet
-    ? 'the Polo Coin Treasury or our partner bank Banco Pampa Sur'
+    ? 'the Polo Coin Treasury or our payout partner Banco Pampa Sur'
     : 'the Polo Coin Treasury';
   if (account.kyc === 'rejected') {
     return (

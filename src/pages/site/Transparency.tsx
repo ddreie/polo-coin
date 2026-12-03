@@ -63,7 +63,7 @@ export default function Transparency() {
       <Section tone="cream" title="Our rules">
         <ul className="checklist checklist-2">
           <li>PC is created only when US dollars arrive in the reserve, and destroyed when they leave.</li>
-          <li>Every holder can redeem 1:1 at any time through the partner bank.</li>
+          <li>Every holder can redeem 1:1 at any time through the payout partner.</li>
           <li>The reserve is kept in segregated accounts, apart from Polo Coin’s own funds, so holders are protected if the issuer fails.</li>
           <li>Interest on the reserve is not paid to holders, in line with MiCA (Art. 50).</li>
           <li>Every transaction is public as a hash-chained block, with wallets shown as addresses, not names.</li>

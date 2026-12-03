@@ -10,7 +10,7 @@ export const DEMO_ACCOUNTS: { username: string; name: string; role: Role; what: 
   { username: 'groom', name: 'Martín Gómez', role: 'groom', what: 'Groom of Team Blue Oak. Paid monthly by standing order.' },
   { username: 'vet', name: 'Dr. Lucía Ferrer', role: 'vet', what: 'Equine vet. Confirms pre-purchase examinations for escrow.' },
   { username: 'organizer', name: 'Alpine Polo Events', role: 'organizer', what: 'Tournament organiser. Records match results for win bonuses.' },
-  { username: 'bank', name: 'Banco Pampa Sur', role: 'bank', what: 'Partner bank. Pays out PC in USD and reviews KYC in Argentina.' },
+  { username: 'bank', name: 'Banco Pampa Sur', role: 'bank', what: 'Payout partner (PSAV) registered with the CNV. Pays out PC in USD and reviews KYC in Argentina.' },
   { username: 'admin', name: 'Polo Coin Treasury', role: 'admin', what: 'Issuer. Manages the USD reserve and can reset the demo.' },
 ];
 
@@ -28,7 +28,7 @@ export const TOUR: TourStep[] = [
     text: 'James buys PC with US dollars from his bank account. He pays a single 1% fee on top, and the dollars go into the reserve.' },
   { as: 'patron', path: '/app', title: 'Pay the player’s request',
     text: 'Facundo has asked for his Gstaad tournament fee. James pays it with one click. Transfers are free.' },
-  { as: 'pro', path: '/app', title: 'Paid in seconds',
+  { as: 'pro', path: '/app', title: 'Paid within seconds in the prototype',
     text: 'Now as Facundo: the fee is already in his wallet. Switch the language to Español at the top right.' },
   { as: 'patron', path: '/app/escrow', title: 'Buy a horse with escrow',
     text: 'James locks the price of a horse in the escrow contract. Pick the breeder as seller and Dr. Ferrer, a vet verified by Polo Coin.' },
@@ -39,9 +39,9 @@ export const TOUR: TourStep[] = [
   { as: 'organizer', path: '/app/escrow?type=bonus', title: 'The final is won',
     text: 'The tournament organiser records the result of the final. The win bonus contract pays Facundo at once.' },
   { as: 'breeder', path: '/app/pay?tab=redeem', title: 'Cash out in US dollars',
-    text: 'The breeder exchanges PC for USD at the partner bank, 1:1 and free. The PC are destroyed.' },
+    text: 'The breeder exchanges PC for USD through the payout partner, 1:1 and free. The PC are destroyed.' },
   { as: 'bank', path: '/app/review', title: 'A payment is held for review',
-    text: 'Transaction monitoring held a PC 80,000 payment that is far above anything James paid before. The partner bank checks it and releases it, or returns it to the sender.' },
+    text: 'Transaction monitoring held a PC 80,000 payment that is far above anything James paid before. The payout partner checks it and releases it, or returns it to the sender.' },
   { as: null, path: '/transparency', title: 'Check the proof of reserves',
     text: 'Anyone can see that the USD reserve equals the PC in circulation, and verify every block of the ledger.' },
 ];

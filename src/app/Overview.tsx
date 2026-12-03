@@ -20,7 +20,7 @@ export default function Overview() {
     <>
       <section className="whoami">
         <div>
-          <p className="eyebrow">{roleLabel[account.role]} · {account.org}, {account.country}</p>
+          <p className="eyebrow">{t(roleLabel[account.role])}, {account.org}, {account.country}</p>
           <h1>{account.display_name}</h1>
           <p className="muted small">
             {t('Wallet')} <code title={account.wallet}>{account.wallet.slice(0, 10)}…{account.wallet.slice(-4)}</code>{' '}
@@ -45,7 +45,7 @@ export default function Overview() {
         <div className="bal bal-usd">
           <span className="bal-label">{usdLabel}</span>
           <span className="bal-value"><span className="cur">USD</span>{money(account.usd)}</span>
-          <span className="bal-note">{account.role === 'patron' ? t('Use it to buy Polo Coin') : t('From PC cashed out at the partner bank')}</span>
+          <span className="bal-note">{account.role === 'patron' ? t('Use it to buy Polo Coin') : t('From PC cashed out through the payout partner')}</span>
         </div>
       </section>
 
@@ -139,7 +139,7 @@ function RequestRow({ r, incoming }: { r: PayRequest; incoming?: boolean }) {
     const t0 = performance.now();
     const paid = await api.requestPay(token, r.id);
     if (paid.held) toast.ok(t('Payment under a short review'),
-      t('Your payment of PC {x} to {name} is held for a routine compliance check by our partner bank. It is released as soon as the check is done, usually within a few hours.',
+      t('Your payment of PC {x} to {name} is held for a routine compliance check by our payout partner. It is released as soon as the check is done, usually within a few hours.',
         { x: money(r.amount), name: r.requester_name }));
     else toast.ok(`Paid PC ${money(r.amount)} to ${r.requester_name}`, `Settled in ${((performance.now() - t0) / 1000).toFixed(2)} s, no fee.`);
   });

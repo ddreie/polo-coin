@@ -4,13 +4,13 @@ const GROUPS = [
   {
     id: 'patrons', title: 'Patrons', role: 'They pay',
     pain: 'A patron finances a team: player fees, horses, grooms, transport. Paying Argentina from a franc, euro or pound account costs the wire fee plus a hidden exchange-rate mark-up of 3.1–4.7%.',
-    gain: ['1% once, conversion included, known before you pay', 'No US dollar account needed', 'Pay any player in seconds, also on match day', 'Escrow protects horse purchases'],
+    gain: ['1% once, conversion included, known before you pay', 'No US dollar account needed', 'Pay any player within minutes, also on match day', 'Escrow protects horse purchases'],
     figure: ['1,100–6,750', 'patrons worldwide pay abroad'],
   },
   {
     id: 'players', title: 'Professional players', role: 'They receive',
     pain: 'Argentine professionals play the season in the US in winter and in Europe in summer. Their fees are agreed in dollars, but bank wires take days and arrive with deductions.',
-    gain: ['Paid in US dollars within seconds', 'Receiving is free', 'Keep PC or cash out 1:1 at the partner bank', 'Request a fee with one click'],
+    gain: ['Paid in US dollars within minutes', 'Receiving is free', 'Keep PC or cash out 1:1 through the payout partner', 'Request a fee with one click'],
     figure: ['280–1,400', 'Argentine professionals play abroad'],
   },
   {
@@ -29,7 +29,7 @@ const GROUPS = [
 
 export default function Solutions() {
   return (
-    <Notes ids={['paper', 'rochet2003']}>
+    <Notes ids={[]}>
       <PageHero eyebrow="Solutions" title="Built for everyone who keeps polo running"
         lede="Polo is a global sport with a one-way money flow: patrons in Europe and the US pay professionals, breeders and grooms from Argentina. Polo Coin is designed for exactly that corridor.">
         <ButtonLink to="/login" variant="accent">Try a role in the demo</ButtonLink>
@@ -51,13 +51,13 @@ export default function Solutions() {
         </Section>
       ))}
 
-      <Section tone="dark" title="And the institutions behind them" intro={<>A two-sided platform: payers only gain if recipients accept the coin. That is why only payers are charged.<Cite id="rochet2003" /></>}>
+      <Section tone="dark" title="And the institutions behind them" intro={<>A two-sided platform: payers only gain if recipients accept the coin. That is why only payers are charged.</>}>
         <div className="grid-3">
-          <div><h3>Partner banks</h3><p>Convert currencies, hold the reserve and pay out dollars in Argentina, for a share of the 1% fee.</p></div>
+          <div><h3>Banks and payout partner</h3><p>European banks convert currencies at near-wholesale rates and a custodian bank holds the reserve. A payout partner registered in Argentina pays out the dollars and receives half of the 1% fee.</p></div>
           <div><h3>Clubs and associations</h3><p>Give access to the community and lend their trust. Their members get cheaper, faster payments.</p></div>
           <div><h3>Tournament organisers</h3><p>Bring all groups together for weeks. The ideal place for a pilot, and later for entry fees and prize money.</p></div>
         </div>
-        <p className="muted-on-dark small">Market figures are estimates from our seminar paper, based on association and export statistics.<Cite id="paper" /></p>
+        <p className="muted-on-dark small">Market figures are our own estimates, based on association and export statistics.</p>
       </Section>
     </Notes>
   );

@@ -5,14 +5,14 @@ const FLOW = [
   { who: 'Patron', where: 'Europe / US', what: 'Pays CHF, EUR, GBP or USD from the usual bank account.' },
   { who: 'European partner bank', where: 'Conversion', what: 'Converts to US dollars at near-wholesale rates.' },
   { who: 'Custodian bank', where: 'Reserve', what: 'Holds the dollars apart from Polo Coin’s own money. PC is issued 1:1.' },
-  { who: 'Wallets', where: 'Polo Coin network', what: 'PC moves between identified wallets in seconds, free of charge.' },
+  { who: 'Wallets', where: 'Polo Coin network', what: 'PC moves between identified wallets within minutes, free of charge.' },
   { who: 'Argentine partner', where: 'Payout', what: 'Redeems PC and pays US dollars into the recipient’s account.' },
 ];
 
 export default function HowItWorks() {
   return (
     <Notes ids={['cpmi2022', 'du2026', 'fsb2025']}>
-      <PageHero eyebrow="How it works" title="From patron to pampa in seconds"
+      <PageHero eyebrow="How it works" title="From patron to pampa in minutes"
         lede="Polo Coin replaces the chain of correspondent banks with one shared ledger. You pay one fee when you buy the coin. Everything after that is free.">
         <ButtonLink to="/login" variant="accent">Try it in the demo</ButtonLink>
       </PageHero>
@@ -36,10 +36,10 @@ export default function HowItWorks() {
             <p>US dollars go into the reserve and the same amount of PC is created in your wallet. This is the only moment you pay a fee: 1%, covering currency conversion and the later cash-out.</p>
           </Card>
           <Card title="Pay (transfer)">
-            <p>PC moves from your wallet to any identified wallet in seconds, on weekends too. Free, final, and recorded as a block in the ledger. Add a reference like “Tournament fee, Gstaad”.</p>
+            <p>PC moves from your wallet to any identified wallet within minutes, on weekends too. Free, final, and recorded as a block in the ledger. Add a reference like “Tournament fee, Gstaad”.</p>
           </Card>
           <Card title="Cash out (burn)">
-            <p>The partner bank pays you US dollars 1:1 and the PC is destroyed. Or keep it: in Argentina a dollar instrument is a welcome store of value.</p>
+            <p>The payout partner pays you US dollars 1:1 and the PC is destroyed. Or keep it: in Argentina a dollar instrument is a welcome store of value.</p>
           </Card>
         </div>
       </Section>
@@ -54,12 +54,12 @@ export default function HowItWorks() {
             </p>
             <p>
               Polo Coin settles on its own ledger. Identity checks happen once, when a wallet is opened, not on every payment.
-              That is why a transfer takes seconds, at any time.
+              That is why a transfer takes minutes, at any time.
             </p>
           </div>
           <dl className="vs">
             <div><dt>Bank wire (SWIFT)</dt><dd>1–3 days, 3.4–6.6% cost</dd></div>
-            <div className="vs-pc"><dt>Polo Coin</dt><dd>Seconds, 1% once</dd></div>
+            <div className="vs-pc"><dt>Polo Coin</dt><dd>Minutes, 1% once</dd></div>
           </dl>
         </div>
       </Section>

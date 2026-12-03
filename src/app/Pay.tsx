@@ -188,7 +188,7 @@ function Send() {
       if (tx.kind === 'lock') {
         // Held by transaction monitoring. The sender is not told which rule fired (no tipping-off).
         toast.ok(t('Payment under a short review'),
-          t('Your payment of PC {x} to {name} is held for a routine compliance check by our partner bank. It is released as soon as the check is done, usually within a few hours.',
+          t('Your payment of PC {x} to {name} is held for a routine compliance check by our payout partner. It is released as soon as the check is done, usually within a few hours.',
             { x: money(tx.amount), name: rec.display_name }));
       } else {
         toast.ok(`Sent ${money(tx.amount)} PC to ${rec.display_name}`,
@@ -278,7 +278,7 @@ function Redeem() {
 
   return (
     <form className="action" onSubmit={submit}>
-      <p className="action-help">{t('Exchange PC for US dollars at the partner bank, 1:1 and free. The PC is destroyed and the USD leaves the reserve.')}</p>
+      <p className="action-help">{t('Exchange PC for US dollars through the payout partner, 1:1 and free. The PC is destroyed and the USD leaves the reserve.')}</p>
       <AmountInput value={v} onChange={setV} cur="PC" max={account.pc} />
       <dl className="summary">
         <div><dt>{t('You give')}</dt><dd>PC {money(amt)}</dd></div>

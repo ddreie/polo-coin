@@ -59,7 +59,7 @@ function AppHeader() {
           <div className="user-menu">
             <button className="user-chip" aria-expanded={menu} onClick={() => setMenu(!menu)}>
               <Avatar name={account.display_name} role={account.role} size={32} />
-              <span className="user-chip-text"><strong>{account.display_name}</strong><small>{roleLabel[account.role]}</small></span>
+              <span className="user-chip-text"><strong>{account.display_name}</strong><small>{t(roleLabel[account.role])}</small></span>
             </button>
             {menu && (
               <div className="user-dropdown" onMouseLeave={() => setMenu(false)}>

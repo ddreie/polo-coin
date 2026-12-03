@@ -25,7 +25,7 @@ const ES: Record<string, string> = {
   'Bank account (simulated)': 'Cuenta bancaria (simulada)',
   'USD paid out to bank account': 'USD pagados a tu cuenta bancaria',
   'Use it to buy Polo Coin': 'Para comprar Polo Coin',
-  'From PC cashed out at the partner bank': 'De PC canjeados en el banco socio',
+  'From PC cashed out through the payout partner': 'De PC canjeados a través del socio de pago',
   'Wallet': 'Billetera',
   'To do': 'Pendiente',
   'Nothing to do right now.': 'Nada pendiente por ahora.',
@@ -62,8 +62,8 @@ const ES: Record<string, string> = {
   'You give': 'Entregas',
   'Paid to your bank account': 'Se paga a tu cuenta bancaria',
   'Sending…': 'Enviando…', 'Buying…': 'Comprando…', 'Cashing out…': 'Retirando…',
-  'Exchange PC for US dollars at the partner bank, 1:1 and free. The PC is destroyed and the USD leaves the reserve.':
-    'Cambia PC por dólares en el banco socio, 1:1 y sin costo. Los PC se destruyen y los USD salen de la reserva.',
+  'Exchange PC for US dollars through the payout partner, 1:1 and free. The PC is destroyed and the USD leaves the reserve.':
+    'Cambia PC por dólares a través del socio de pago, 1:1 y sin costo. Los PC se destruyen y los USD salen de la reserva.',
   'Sending PC is free and final within seconds, any day of the week.':
     'Enviar PC es gratis y queda firme en segundos, cualquier día de la semana.',
   // Escrow
@@ -128,8 +128,8 @@ const ES: Record<string, string> = {
   'Ask to cancel': 'Pedir cancelación', 'Withdraw request': 'Retirar solicitud',
   'Agree to cancel': 'Aceptar cancelación', 'Keep the bonus': 'Mantener el premio',
   'Payment under a short review': 'Pago en una breve revisión',
-  'Your payment of PC {x} to {name} is held for a routine compliance check by our partner bank. It is released as soon as the check is done, usually within a few hours.':
-    'Tu pago de PC {x} a {name} está retenido para un control de cumplimiento de rutina de nuestro banco socio. Se libera en cuanto termina el control, normalmente en pocas horas.',
+  'Your payment of PC {x} to {name} is held for a routine compliance check by our payout partner. It is released as soon as the check is done, usually within a few hours.':
+    'Tu pago de PC {x} a {name} está retenido para un control de cumplimiento de rutina de nuestro socio de pago. Se libera en cuanto termina el control, normalmente en pocas horas.',
   'Review held payment': 'Revisar pago retenido',
   'Payment to {name} under review': 'Pago a {name} en revisión',
   'Routine compliance check, usually a few hours': 'Control de rutina, normalmente pocas horas',
@@ -152,7 +152,8 @@ const ES: Record<string, string> = {
   'The patron’s bonus moves into the contract': 'El bono del patrón pasa al contrato',
   'The organiser records the result': 'El organizador registra el resultado',
   'Won: paid to the player. Lost: back to the patron': 'Ganado: se paga al jugador. Perdido: vuelve al patrón',
-  'Patron': 'Patrón', 'Player': 'Jugador', 'Organiser': 'Organizador', 'Match': 'Partido',
+  'Patron': 'Patrón', 'Professional player': 'Jugador profesional', 'Breeder': 'Criador', 'Groom': 'Petisero', 'Tournament organiser': 'Organizador del torneo', 'Payout partner': 'Socio de pago', 'Treasury': 'Tesorería', 'Smart contract': 'Contrato inteligente',
+  'Player': 'Jugador', 'Organiser': 'Organizador', 'Match': 'Partido',
   'Paid to player': 'Pagado al jugador', 'Waiting for the result': 'Esperando el resultado',
   'Match won': 'Partido ganado', 'Match lost': 'Partido perdido',
   'Record: won': 'Registrar: ganado', 'Record: lost': 'Registrar: perdido', 'Record the result': 'Registrar el resultado', 'Record': 'Registrar',

@@ -41,7 +41,7 @@ const FAQ: { group: string; items: [string, ReactNode][] }[] = [
     ['Is Polo Coin real?',
       <>Not yet. This is a working prototype for a seminar at the University of Zurich. All people, banks and money in the demo are fictional. <Link to="/case">Read the case</Link>.</>],
     ['Where will it start?',
-      <>With a pilot at selected tournaments of the European summer season 2028, followed by the US winter season 2029. <Link to="/about#roadmap">See the roadmap</Link>.</>],
+      <>With a pilot at selected tournaments of the European summer season 2028, followed by the snow polo season in St. Moritz in winter 2029. The market launch in Switzerland and the EU follows in spring 2029. <Link to="/about#roadmap">See the roadmap</Link>.</>],
   ] },
 ];
 

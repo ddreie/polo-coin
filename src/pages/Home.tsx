@@ -16,7 +16,7 @@ export default function Home() {
   const tour = () => { startTour(); goToStep(0); };
 
   return (
-    <Notes ids={['paper', 'fsb2025', 'ganley2019']}>
+    <Notes ids={['du2026', 'fsb2025', 'sagyp2024']}>
       <section className="home-hero">
         <div className="wrap home-hero-inner">
           <p className="hero-badge">
@@ -26,8 +26,8 @@ export default function Home() {
           <h1>Pay your polo team in Argentina the same minute.</h1>
           <p className="home-lede">
             Patrons in Europe and the US pay players, breeders and grooms in Argentina by bank wire, at 3.4–6.6% in fees from a franc, euro or pound account
-            and several days of waiting.<Cite id="paper" /> Polo Coin is backed 1:1 by US dollars. You pay 1% when you buy it.
-            Every payment after that is free and arrives in seconds.
+            and several days of waiting.<Cite id="du2026" /> Polo Coin is backed 1:1 by US dollars. You pay 1% when you buy it.
+            Every payment after that is free and arrives within minutes.
           </p>
           <div className="hero-actions">
             <button className="btn btn-accent" onClick={tour}>Start the guided demo</button>
@@ -78,8 +78,8 @@ export default function Home() {
       <Section tone="cream" title="How a tournament payment works" intro="Three steps, from the patron’s bank account to dollars in Argentina.">
         <ol className="sequence">
           <li><h3>Buy</h3><p>The patron buys Polo Coin with CHF, EUR, GBP or USD. The dollars go into the reserve, the same amount of PC is issued. Fee: 1%, once.</p></li>
-          <li><h3>Pay</h3><p>PC moves from wallet to wallet in seconds, 24/7, without fees. Every payment is a block in a hash-chained ledger.</p></li>
-          <li><h3>Use or cash out</h3><p>The player keeps PC as dollars, pays a breeder or groom with it, or cashes out at the partner bank, 1:1 and free.</p></li>
+          <li><h3>Pay</h3><p>PC moves from wallet to wallet within minutes, 24/7, without fees. Every payment is a block in a hash-chained ledger.</p></li>
+          <li><h3>Use or cash out</h3><p>The player keeps PC as dollars, pays a breeder or groom with it, or cashes out through the payout partner, 1:1 and free.</p></li>
         </ol>
         <p className="more"><Link to="/how-it-works">The full flow, step by step</Link></p>
       </Section>
@@ -89,7 +89,7 @@ export default function Home() {
           <div>
             <h2>Buy the horse, not the risk.</h2>
             <p className="band-intro">
-              Argentina exported 2,014 polo horses in 2018, most of them to the US and the UK.<Cite id="ganley2019" /> Today either the
+              Argentina exported 2,441 polo horses in 2023, 80% of all its horse exports.<Cite id="sagyp2024" /> Today either the
               buyer pays before the horse has passed the vet, or the breeder ships before being paid. With Polo Coin the
               price waits in a smart contract and is released the moment the vet confirms the pre-purchase examination.
             </p>
@@ -143,7 +143,7 @@ export default function Home() {
 
 const AUDIENCES = [
   { id: 'patrons', role: 'Pays', title: 'Patrons', text: 'Pay players, grooms and horses abroad for 1% instead of 3.4–6.6%, with the full cost known up front.' },
-  { id: 'players', role: 'Receives', title: 'Professionals', text: 'Get the tournament fee in US dollars within seconds, before the next chukka.' },
+  { id: 'players', role: 'Receives', title: 'Professionals', text: 'Get the tournament fee in US dollars within minutes, before the next chukka.' },
   { id: 'breeders', role: 'Receives', title: 'Breeders', text: 'Ship the horse knowing the price is already locked in escrow.' },
   { id: 'grooms', role: 'Receives and sends', title: 'Grooms', text: 'Receive wages and send savings home to the family without fixed bank fees.' },
 ];
@@ -181,7 +181,7 @@ function Race() {
           </tr>
           <tr className="race-pc">
             <th scope="row">Polo Coin</th>
-            <td>Seconds, 24/7<span className="track"><span key={`p${run}`} className="runner runner-fast" /></span></td>
+            <td>Minutes, 24/7<span className="track"><span key={`p${run}`} className="runner runner-fast" /></span></td>
             <td className="num">{money0(pcFee)}<small>once, when buying</small></td>
           </tr>
         </tbody>

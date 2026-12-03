@@ -12,7 +12,7 @@ export const SITE_PAGES: SitePage[] = [
   { path: '/case', label: 'The case', inNav: true, group: 'Company',
     title: 'Polo Coin in five minutes', lede: 'The argument of the seminar paper, linked to the prototype.' },
   { path: '/how-it-works', label: 'How it works', inNav: true, group: 'Product',
-    title: 'From patron to pampa in seconds',
+    title: 'From patron to pampa in minutes',
     lede: 'Buy Polo Coin, pay your player, and the player is paid in US dollars in Argentina – the whole flow, step by step.' },
   { path: '/solutions', label: 'Solutions', inNav: true, group: 'Product',
     title: 'Built for everyone who keeps polo running',

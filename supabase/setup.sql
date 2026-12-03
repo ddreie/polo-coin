@@ -17,9 +17,9 @@
 -- Business rules (from the seminar paper)
 --   * 1 PC = 1 USD, 100 % backed by the USD reserve.
 --   * Buying PC (mint) costs a one-time fee of 1 % on top, paid in USD and
---     split 50/50 between the Polo Coin treasury and the partner bank.
+--     split 50/50 between the Polo Coin treasury and the payout partner (PSAV).
 --     The fee covers currency conversion and the later redemption.
---   * Transfers between wallets and redeeming PC at the partner bank (burn)
+--   * Transfers between wallets and redeeming PC through the payout partner (burn)
 --     are free.
 --   * Escrow (smart contract): a buyer locks PC for a horse; the named vet
 --     confirms the pre-purchase examination; the contract then releases the
@@ -57,14 +57,14 @@
 --       3. several payments to the same recipient within 24 hours add up to
 --          more than USD 50,000 ("split payments", structuring).
 --     Held PC sit in the compliance hold wallet (visible on the ledger). The
---     partner bank or the treasury releases them or returns them. The
+--     payout partner or the treasury releases them or returns them. The
 --     treasury can freeze a wallet: no sending, receiving or cash-out.
 --   * Vet track record (polo.vet_stats): examinations reported (passed /
 --     failed), missed deadlines, value examined and verified-since date,
 --     shown to buyers and sellers when they choose or accept a vet.
 --   * KYC: new users sign up with status 'pending'. They can log in but
 --     cannot buy, send, receive or cash out until the treasury (any
---     applicant) or the partner bank (applicants from Argentina) verifies
+--     applicant) or the payout partner (applicants from Argentina) verifies
 --     them. No anonymous wallets.
 -- =====================================================================
 
@@ -132,7 +132,7 @@ create table polo.ledger (
 create table polo.config (
   id            boolean primary key default true check (id),
   fee_rate      numeric not null default 0.01,   -- 1 % on every purchase of PC
-  bank_share    numeric not null default 0.5,    -- share of the fee for the partner bank
+  bank_share    numeric not null default 0.5,    -- share of the fee for the payout partner
   reserve_yield numeric not null default 0.042,  -- yield on 3-month US Treasury bills
   cash_share    numeric not null default 0.30,   -- part of the reserve held as USD deposits (MiCA Art. 54)
   escrow_days   int     not null default 14,     -- vet report deadline, then the escrow refunds the buyer
@@ -160,7 +160,7 @@ create table polo.escrows (
   settle_block bigint references polo.ledger(block)
 );
 
--- Transfers held by transaction monitoring until the partner bank or treasury reviews them.
+-- Transfers held by transaction monitoring until the payout partner or treasury reviews them.
 create table polo.holds (
   id           serial primary key,
   from_id      int not null references polo.accounts(id),
@@ -468,7 +468,7 @@ end $$;
 -- ---------------------------------------------------------------------
 
 -- Mint: USD from the buyer's bank account into the reserve, the same amount of PC is issued.
--- The buyer pays a one-time fee of fee_rate on top (in USD), shared between treasury and partner bank.
+-- The buyer pays a one-time fee of fee_rate on top (in USD), shared between treasury and payout partner.
 create function polo.op_buy(p_id int, p_amount numeric) returns polo.ledger
 language plpgsql set search_path = '' as $$
 declare v_amt numeric := polo.check_amount(p_amount); c polo.config; v_fee numeric; v_bank_fee numeric;
@@ -527,7 +527,7 @@ begin
   return polo.append('transfer', p_from, p_to, v_amt, 0, nullif(trim(left(p_memo, 120)), ''));
 end $$;
 
--- Burn: PC destroyed, USD paid from the reserve to the holder's bank account by the partner bank. Free.
+-- Burn: PC destroyed, USD paid from the reserve to the holder's bank account through the payout partner. Free.
 create function polo.op_redeem(p_id int, p_amount numeric) returns polo.ledger
 language plpgsql set search_path = '' as $$
 declare v_amt numeric := polo.check_amount(p_amount); v_bank int; a polo.accounts;
@@ -539,7 +539,7 @@ begin
   end if;
   update polo.accounts set pc = pc - v_amt, usd = usd + v_amt where id = p_id;
   update polo.reserve set usd = usd - v_amt where id;
-  return polo.append('redeem', p_id, v_bank, v_amt, 0, 'PC burned, USD paid out by partner bank');
+  return polo.append('redeem', p_id, v_bank, v_amt, 0, 'PC burned, USD paid out by payout partner');
 end $$;
 
 -- Escrow: lock the buyer's PC in the contract wallet.
@@ -746,7 +746,7 @@ begin
     ('patron',  v_pw, 'James Whitfield',   'patron',  'Team Blue Oak',           'United Kingdom', polo.wallet_of('patron'),  250000, 0, 'verified'),
     ('pro',     v_pw, 'Facundo Ríos',      'pro',     '7-goal professional',     'Argentina',      polo.wallet_of('pro'),          0, 0, 'verified'),
     ('breeder', v_pw, 'Estancia La Aurora','breeder', 'Polo pony breeder',       'Argentina',      polo.wallet_of('breeder'),      0, 0, 'verified'),
-    ('bank',    v_pw, 'Banco Pampa Sur',   'bank',    'Partner bank (fictional)','Argentina',      polo.wallet_of('bank'),         0, 0, 'verified'),
+    ('bank',    v_pw, 'Banco Pampa Sur',   'bank',    'Payout partner (fictional)','Argentina',      polo.wallet_of('bank'),         0, 0, 'verified'),
     ('admin',   v_pw, 'Polo Coin Treasury','admin',   'Issuer & reserve manager','Switzerland',    polo.wallet_of('admin'),        0, 0, 'verified'),
     ('vet',     v_pw, 'Dr. Lucía Ferrer',  'vet',     'Equine vet, Pilar (fictional)', 'Argentina', polo.wallet_of('vet'),         0, 0, 'verified'),
     ('groom',   v_pw, 'Martín Gómez',      'groom',   'Groom, Team Blue Oak',    'Argentina',      polo.wallet_of('groom'),        0, 0, 'verified'),
@@ -754,7 +754,7 @@ begin
     -- The escrow smart contract holds locked PC. It has a wallet but nobody can log in to it.
     ('escrow', extensions.crypt(gen_random_uuid()::text, extensions.gen_salt('bf')), 'Polo Coin Escrow Contract', 'contract',
                'Smart contract', 'Switzerland', polo.wallet_of('escrow-contract'), 0, 0, 'verified'),
-    -- Transfers under compliance review sit here until the partner bank or treasury decides.
+    -- Transfers under compliance review sit here until the payout partner or treasury decides.
     ('compliance', extensions.crypt(gen_random_uuid()::text, extensions.gen_salt('bf')), 'Polo Coin Compliance Hold', 'contract',
                'Held for AML review', 'Switzerland', polo.wallet_of('compliance-hold'), 0, 0, 'verified');
   update polo.accounts set licence_no = 'MP 3307 (fictional)', licence_authority = 'Provincial veterinary register, Buenos Aires',
@@ -934,7 +934,7 @@ begin
   return polo.escrow_json(polo.op_escrow_settle(e.id, false, null, 'declined'));
 end $$;
 
--- Escrows the caller is part of; treasury and partner bank see all.
+-- Escrows the caller is part of; treasury and payout partner see all.
 create or replace function public.api_escrows(p_token uuid) returns json
 language plpgsql security definer set search_path = '' as $$
 declare v_id int := polo.auth(p_token); v_role text := polo.role_of(v_id);
@@ -1247,7 +1247,7 @@ begin
   return json_build_object('token', v_token, 'account', polo.account_json(a));
 end $$;
 
--- Who may review whom: the treasury reviews everyone, the partner bank reviews applicants from Argentina.
+-- Who may review whom: the treasury reviews everyone, the payout partner reviews applicants from Argentina.
 -- Vets are reviewed by the treasury only: their licence check is the issuer's responsibility.
 create function polo.can_review(p_reviewer polo.accounts, p_applicant polo.accounts) returns boolean
 language sql stable set search_path = '' as $$
@@ -1256,14 +1256,14 @@ language sql stable set search_path = '' as $$
           or (p_reviewer.role = 'bank' and p_applicant.country = 'Argentina' and p_applicant.role <> 'vet'))
 $$;
 
--- Open applications plus the latest decisions, for treasury and partner bank.
+-- Open applications plus the latest decisions, for treasury and payout partner.
 create or replace function public.api_kyc_queue(p_token uuid) returns json
 language plpgsql security definer set search_path = '' as $$
 declare r polo.accounts;
 begin
   select * into r from polo.accounts where id = polo.auth(p_token);
   if r.role not in ('admin','bank') then
-    raise exception 'Only the treasury and the partner bank review KYC applications.';
+    raise exception 'Only the treasury and the payout partner review KYC applications.';
   end if;
   return (select coalesce(json_agg(json_build_object(
             'id', a.id, 'username', a.username, 'display_name', a.display_name, 'role', a.role,
@@ -1289,7 +1289,7 @@ begin
   select * into a from polo.accounts where id = p_account for update;
   if a.id is null then raise exception 'Applicant not found.'; end if;
   if not polo.can_review(r, a) then
-    raise exception 'You may not review this applicant. The partner bank reviews applicants from Argentina, the treasury reviews everyone and alone checks vets.';
+    raise exception 'You may not review this applicant. The payout partner reviews applicants from Argentina, the treasury reviews everyone and alone checks vets.';
   end if;
   if a.kyc <> 'pending' then
     raise exception '% has already been %.', a.display_name, a.kyc;
@@ -1322,7 +1322,7 @@ language sql stable set search_path = '' as $$
     'settle_hash', (select tx_hash from polo.ledger where block = h.settle_block))
 $$;
 
--- Reviewers (partner bank, treasury) see all held payments, the sender sees their own (without the reason).
+-- Reviewers (payout partner, treasury) see all held payments, the sender sees their own (without the reason).
 create or replace function public.api_holds(p_token uuid) returns json
 language plpgsql security definer set search_path = '' as $$
 declare v_id int := polo.auth(p_token); v_staff boolean := polo.role_of(v_id) in ('admin','bank');
@@ -1337,7 +1337,7 @@ create or replace function public.api_hold_decide(p_token uuid, p_hold int, p_re
 language plpgsql security definer set search_path = '' as $$
 declare v_id int := polo.auth(p_token); v_role text := polo.role_of(v_id); h polo.holds;
 begin
-  if v_role not in ('admin','bank') then raise exception 'Only the partner bank and the treasury review held payments.'; end if;
+  if v_role not in ('admin','bank') then raise exception 'Only the payout partner and the treasury review held payments.'; end if;
   if p_freeze and v_role <> 'admin' then raise exception 'Only the treasury can freeze a wallet.'; end if;
   if p_freeze and p_release then raise exception 'A payment cannot be released while freezing its sender.'; end if;
   h := polo.op_hold_decide(p_hold, v_id, p_release);
@@ -1367,12 +1367,12 @@ begin
   return polo.account_json(a);
 end $$;
 
--- Frozen wallets with the internal reason, for the partner bank and the treasury.
+-- Frozen wallets with the internal reason, for the payout partner and the treasury.
 create or replace function public.api_frozen(p_token uuid) returns json
 language plpgsql security definer set search_path = '' as $$
 declare v_id int := polo.auth(p_token);
 begin
-  if polo.role_of(v_id) not in ('admin','bank') then raise exception 'Only the partner bank and the treasury see frozen wallets.'; end if;
+  if polo.role_of(v_id) not in ('admin','bank') then raise exception 'Only the payout partner and the treasury see frozen wallets.'; end if;
   return (select coalesce(json_agg(json_build_object('id', a.id, 'display_name', a.display_name, 'role', a.role,
             'country', a.country, 'pc', a.pc, 'frozen_at', a.frozen_at, 'frozen_reason', a.frozen_reason,
             'frozen_by_name', (select display_name from polo.accounts where id = a.frozen_by)) order by a.frozen_at desc), '[]')

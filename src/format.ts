@@ -27,7 +27,7 @@ export const roleLabel: Record<Role, string> = {
   groom: 'Groom',
   vet: 'Veterinarian',
   organizer: 'Tournament organiser',
-  bank: 'Partner bank',
+  bank: 'Payout partner',
   admin: 'Treasury',
   contract: 'Smart contract',
 };

@@ -86,7 +86,7 @@ export function Notes({ ids, children }: { ids: string[]; children: ReactNode })
   return (
     <NotesCtx.Provider value={ids}>
       {children}
-      <section className="notes" aria-labelledby="notes-h">
+      {ids.length > 0 && <section className="notes" aria-labelledby="notes-h">
         <div className="wrap">
           <h2 id="notes-h">Sources</h2>
           <ol>
@@ -101,7 +101,7 @@ export function Notes({ ids, children }: { ids: string[]; children: ReactNode })
             })}
           </ol>
         </div>
-      </section>
+      </section>}
     </NotesCtx.Provider>
   );
 }

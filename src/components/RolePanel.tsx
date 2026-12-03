@@ -111,14 +111,14 @@ function Bank() {
   const share = stats?.bank_share ?? 0.5;
   return (
     <section className="panel role">
-      <h2>Partner bank desk</h2>
+      <h2>Payout partner desk</h2>
       <Figures items={[
         ['Cash-outs processed', String(red.length)],
         ['USD paid out', `USD ${money0(vol)}`],
         ['Fee income', `USD ${money(account.usd)}`, `${share * 100}% of the 1% purchase fee, for currency conversion`],
         ['Transactions on the network', String(txs.length)],
       ]} />
-      <p className="hint">As a partner bank you see every transaction for AML monitoring and review KYC applications from Argentina.</p>
+      <p className="hint">As the payout partner you see every transaction for AML monitoring and review KYC applications from Argentina.</p>
     </section>
   );
 }
