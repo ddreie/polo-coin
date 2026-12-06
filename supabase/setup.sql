@@ -763,7 +763,7 @@ begin
    where username = 'vet';
   -- Open sign-up applications, so the KYC review can be shown right away (one of them a vet).
   insert into polo.accounts (username, password_hash, display_name, role, org, country, wallet, usd, pc, kyc, created_at) values
-    ('charlotte', v_pw, 'Charlotte Hayes',   'patron', 'Team Hollow Creek',   'United States', polo.wallet_of('charlotte'), 100000, 0, 'pending', now() - interval '2 hours'),
+    ('charlotte', v_pw, 'Charlotte Hayes',   'patron', 'Team Hollow Creek',   'Germany'      , polo.wallet_of('charlotte'), 100000, 0, 'pending', now() - interval '2 hours'),
     ('valentina', v_pw, 'Valentina Arrieta', 'pro',    '4-goal professional', 'Argentina',     polo.wallet_of('valentina'),      0, 0, 'pending', now() - interval '25 minutes');
   insert into polo.accounts (username, password_hash, display_name, role, org, country, wallet, kyc, created_at,
                              licence_no, licence_authority, insurer, independence_declared_at) values

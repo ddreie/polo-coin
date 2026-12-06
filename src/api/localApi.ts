@@ -295,7 +295,7 @@ async function seed(): Promise<State> {
       await mk(8, 'organizer', 'Alpine Polo Events', 'organizer', 'Tournament organiser (fictional)', 'Switzerland', 0),
       await mk(9, 'escrow', 'Polo Coin Escrow Contract', 'contract', 'Smart contract', 'Switzerland', 0),
       // Two open sign-up applications, so the KYC review can be shown right away.
-      await mk(10, 'charlotte', 'Charlotte Hayes', 'patron', 'Team Hollow Creek', 'United States', 100000, 'pending', 120),
+      await mk(10, 'charlotte', 'Charlotte Hayes', 'patron', 'Team Hollow Creek', 'Germany', 100000, 'pending', 120),
       await mk(11, 'valentina', 'Valentina Arrieta', 'pro', '4-goal professional', 'Argentina', 0, 'pending', 25),
       { ...await mk(12, 'tomas', 'Dr. Tomás Iriarte', 'vet', 'Equine clinic, Cañuelas (fictional)', 'Argentina', 0, 'pending', 50),
         licence_no: 'MP 5172 (fictional)', licence_authority: 'Provincial veterinary register, Buenos Aires',
