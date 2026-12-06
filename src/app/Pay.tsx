@@ -271,7 +271,7 @@ function Redeem() {
     run(async () => {
       const t0 = performance.now();
       const tx = await api.redeem(token, amt);
-      toast.ok(`Cashed out USD ${money(tx.amount)}`, <>Banco Pampa Sur paid USD {money(tx.amount)} to your bank account. {money(tx.amount)} PC destroyed. Settled in {secs(t0)} s.</>);
+      toast.ok(`Cashed out USD ${money(tx.amount)}`, <>Pampa Sur Pagos paid USD {money(tx.amount)} to your US dollar account. {money(tx.amount)} PC destroyed. Settled in {secs(t0)} s.</>);
       setV('');
     });
   }

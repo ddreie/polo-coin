@@ -4,13 +4,13 @@ export const DEMO_PASSWORD = 'polo2026';
 
 /** Demo accounts (all fictional), as seeded by polo.seed(). */
 export const DEMO_ACCOUNTS: { username: string; name: string; role: Role; what: string }[] = [
-  { username: 'patron', name: 'James Whitfield', role: 'patron', what: 'UK patron of Team Blue Oak. Pays players and buys horses.' },
+  { username: 'patron', name: 'James Whitfield', role: 'patron', what: 'Swiss-based patron of Team Blue Oak. Pays players and buys horses.' },
   { username: 'pro', name: 'Facundo Ríos', role: 'pro', what: '7-goal player from Argentina, hired for the season.' },
   { username: 'breeder', name: 'Estancia La Aurora', role: 'breeder', what: 'Breeds and sells polo ponies near Buenos Aires.' },
   { username: 'groom', name: 'Martín Gómez', role: 'groom', what: 'Groom of Team Blue Oak. Paid monthly by standing order.' },
   { username: 'vet', name: 'Dr. Lucía Ferrer', role: 'vet', what: 'Equine vet. Confirms pre-purchase examinations for escrow.' },
   { username: 'organizer', name: 'Alpine Polo Events', role: 'organizer', what: 'Tournament organiser. Records match results for win bonuses.' },
-  { username: 'bank', name: 'Banco Pampa Sur', role: 'bank', what: 'Payout partner (PSAV) registered with the CNV. Pays out PC in USD and reviews KYC in Argentina.' },
+  { username: 'bank', name: 'Pampa Sur Pagos', role: 'bank', what: 'Payout partner (PSAV) registered with the CNV. Pays out PC in USD and reviews KYC in Argentina.' },
   { username: 'admin', name: 'Polo Coin Treasury', role: 'admin', what: 'Issuer. Manages the USD reserve and can reset the demo.' },
 ];
 

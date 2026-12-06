@@ -15,7 +15,7 @@ export function KycBadge({ kyc }: { kyc: Account['kyc'] }) {
 export function KycStatus({ account }: { account: Account }) {
   const isVet = account.role === 'vet';
   const reviewer = account.country === 'Argentina' && !isVet
-    ? 'the Polo Coin Treasury or our payout partner Banco Pampa Sur'
+    ? 'the Polo Coin Treasury or our payout partner Pampa Sur Pagos'
     : 'the Polo Coin Treasury';
   if (account.kyc === 'rejected') {
     return (

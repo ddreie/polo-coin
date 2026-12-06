@@ -743,10 +743,10 @@ begin
   insert into polo.config default values;
   insert into polo.reserve (usd) values (0);
   insert into polo.accounts (username, password_hash, display_name, role, org, country, wallet, usd, pc, kyc) values
-    ('patron',  v_pw, 'James Whitfield',   'patron',  'Team Blue Oak',           'United Kingdom', polo.wallet_of('patron'),  250000, 0, 'verified'),
+    ('patron',  v_pw, 'James Whitfield',   'patron',  'Team Blue Oak',           'Switzerland'   , polo.wallet_of('patron'),  250000, 0, 'verified'),
     ('pro',     v_pw, 'Facundo Ríos',      'pro',     '7-goal professional',     'Argentina',      polo.wallet_of('pro'),          0, 0, 'verified'),
     ('breeder', v_pw, 'Estancia La Aurora','breeder', 'Polo pony breeder',       'Argentina',      polo.wallet_of('breeder'),      0, 0, 'verified'),
-    ('bank',    v_pw, 'Banco Pampa Sur',   'bank',    'Payout partner (fictional)','Argentina',      polo.wallet_of('bank'),         0, 0, 'verified'),
+    ('bank',    v_pw, 'Pampa Sur Pagos',   'bank',    'Payout partner (fictional)','Argentina',      polo.wallet_of('bank'),         0, 0, 'verified'),
     ('admin',   v_pw, 'Polo Coin Treasury','admin',   'Issuer & reserve manager','Switzerland',    polo.wallet_of('admin'),        0, 0, 'verified'),
     ('vet',     v_pw, 'Dr. Lucía Ferrer',  'vet',     'Equine vet, Pilar (fictional)', 'Argentina', polo.wallet_of('vet'),         0, 0, 'verified'),
     ('groom',   v_pw, 'Martín Gómez',      'groom',   'Groom, Team Blue Oak',    'Argentina',      polo.wallet_of('groom'),        0, 0, 'verified'),

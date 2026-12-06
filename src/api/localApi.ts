@@ -282,10 +282,10 @@ async function seed(): Promise<State> {
   });
   const s: State = {
     accounts: [
-      await mk(1, 'patron', 'James Whitfield', 'patron', 'Team Blue Oak', 'United Kingdom', 250000),
+      await mk(1, 'patron', 'James Whitfield', 'patron', 'Team Blue Oak', 'Switzerland', 250000),
       await mk(2, 'pro', 'Facundo Ríos', 'pro', '7-goal professional', 'Argentina', 0),
       await mk(3, 'breeder', 'Estancia La Aurora', 'breeder', 'Polo pony breeder', 'Argentina', 0),
-      await mk(4, 'bank', 'Banco Pampa Sur', 'bank', 'Payout partner (fictional)', 'Argentina', 0),
+      await mk(4, 'bank', 'Pampa Sur Pagos', 'bank', 'Payout partner (fictional)', 'Argentina', 0),
       await mk(5, 'admin', 'Polo Coin Treasury', 'admin', 'Issuer & reserve manager', 'Switzerland', 0),
       { ...await mk(6, 'vet', 'Dr. Lucía Ferrer', 'vet', 'Equine vet, Pilar (fictional)', 'Argentina', 0),
         licence_no: 'MP 3307 (fictional)', licence_authority: 'Provincial veterinary register, Buenos Aires',

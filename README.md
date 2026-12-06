@@ -8,13 +8,13 @@ Passwort für alle: `polo2026`. Am einfachsten startet man die **geführte Demo-
 
 | Username | Person (fiktiv) | Rolle | Startzustand |
 |---|---|---|---|
-| `patron` | James Whitfield | Patron, UK | hat schon PC gekauft und den Spieler bezahlt; ein Escrow für die Stute «La Bonita» ist offen |
+| `patron` | James Whitfield | Patron, CH | hat schon PC gekauft und den Spieler bezahlt; ein Escrow für die Stute «La Bonita» ist offen |
 | `pro` | Facundo Ríos | Profispieler, AR | hat PC erhalten und teils ausgezahlt; offene Zahlungsanforderung an den Patron (Gstaad); offener Win-Bonus für den Final |
 | `groom` | Martín Gómez | Groom, AR | erhält monatlich seinen Lohn per Dauerauftrag vom Patron |
 | `breeder` | Estancia La Aurora | Pferdezüchterin, AR | Verkäuferin im offenen Escrow |
 | `vet` | Dr. Lucía Ferrer | Tierärztin, AR | muss den Vet-Check im offenen Escrow melden |
 | `organizer` | Alpine Polo Events | Turnierveranstalter, CH | trägt das Resultat des Finals ein, das den Win-Bonus auslöst |
-| `bank` | Banco Pampa Sur | Partnerbank, AR | sieht alle Transaktionen, prüft KYC aus Argentinien |
+| `bank` | Pampa Sur Pagos | Auszahlungspartner (PSAV, keine Bank), AR | sieht alle Transaktionen, prüft KYC aus Argentinien |
 | `admin` | Polo Coin Treasury | Emittent, CH | Reserve, Erträge, KYC; kann die Demo zurücksetzen |
 
 Zusätzlich gibt es zwei offene Anmeldungen für die KYC-Prüfung: `charlotte` (Patronin, USA), `valentina` (Spielerin, AR) und der Tierarzt `tomas` (Dr. Tomás Iriarte, AR), ebenfalls mit `polo2026`. Tierärzte registrieren sich mit Lizenznummer, ausstellender Stelle, Haftpflichtversicherung und Unabhängigkeitserklärung. Nur die Treasury (`admin`) prüft sie, mit einer Checkliste aus vier Punkten. Käufer und Verkäufer sehen die Bilanz jeder Tierärztin (Anzahl Untersuchungen, davon bestanden/nicht bestanden, verpasste Fristen, untersuchter Wert), berechnet aus dem Ledger. In den Startdaten hat Dr. Ferrer bereits zwei Untersuchungen gemeldet. Das Escrow-Konto (`escrow`, Smart Contract) hat eine Wallet, man kann sich aber nicht einloggen.

@@ -13,7 +13,7 @@ const ROLES: { id: SignUp['role']; what: string }[] = [
   { id: 'vet', what: 'You examine horses before a sale and report the result to the escrow contract. Your licence is checked by the Polo Coin Treasury.' },
 ];
 
-const COUNTRIES = ['Argentina', 'United Kingdom', 'United States', 'Switzerland', 'Germany', 'France', 'Spain', 'Uruguay'];
+const COUNTRIES = ['Argentina', 'Switzerland', 'Germany', 'France', 'Spain', 'Italy', 'Austria', 'Uruguay'];
 
 export default function Register() {
   const onLogin = useSession().login;
@@ -44,7 +44,7 @@ export default function Register() {
           <p>
             Polo Coin has no anonymous wallets. After you sign up, your account is <strong>pending</strong> until
             the identity check (KYC) is done: the Polo Coin Treasury reviews every applicant, and the payout partner
-            Banco Pampa Sur reviews applicants from Argentina. Until then you can log in, but not buy, send or receive PC.
+            Pampa Sur Pagos reviews applicants from Argentina. Until then you can log in, but not buy, send or receive PC.
           </p>
           <p>
             <strong>Veterinarians</strong> decide where escrow money goes, so they are checked more strictly and only by the
