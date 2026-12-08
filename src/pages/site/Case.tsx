@@ -7,8 +7,8 @@ const MARKET = [
   ['Patrons', 'Pay players, grooms and horses abroad', '1,100–6,750', 'worldwide, 1,120–2,800 in Europe and the US'],
   ['Argentine professionals', 'Receive fees for the seasons abroad', '560–1,400', 'players, 1,120–2,800 contracts a year at about USD 30,000 each (USD 34–84 m)'],
   ['Breeders', 'Sell polo horses abroad', '≈ 400', 'association members, 2,441 polo horses exported in 2023 (USD 13.1 m)'],
-  ['Grooms', 'Receive wages and send savings home', '840–2,800', 'abroad, sending USD 7.6–25 m home a year'],
-  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'quantified volume of horses, grooms and player fees: USD 55–130 m a year'],
+  ['Grooms', 'Receive wages and send savings home', '1,120–2,800', 'abroad, sending USD 10.1–25.2 m home a year'],
+  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'quantified volume of horses, grooms and player fees: USD 57–130 m a year'],
 ];
 
 const CANVAS: { area: string; title: string; items: string[] }[] = [
@@ -144,7 +144,7 @@ export default function Case() {
           <p className="band-intro">
             Two revenue streams: the 1% purchase fee and interest on the reserve. The model is fixed-cost intensive, so it
             needs volume. With fixed costs of CHF 500,000 a year and coins held for 60 days, Polo Coin breaks even at about
-            USD 62 million a year. The polo market of USD 55–130 million covers this only with a large market share, which
+            USD 62 million a year. The polo market of USD 57–130 million covers this only with a large market share, which
             is why Polo Coin starts as a beachhead and expands from there.
           </p>
           <ButtonLink to="/pricing#break-even">Open the break-even calculator</ButtonLink>

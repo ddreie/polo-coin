@@ -9,7 +9,7 @@ const TBILL_SHARE = 0.7;       // part of the reserve in T-bills
 const YIELD = 0.042;           // 3-month T-bill yield
 const MARKET = [               // payment volumes from the paper, USD m per year
   { label: 'Argentine horse exports (declared value, 2023 and Jan–Nov 2025)', low: 13.1, high: 20.7 },
-  { label: 'Remittances of grooms abroad', low: 7.6, high: 25.2 },
+  { label: 'Remittances of grooms abroad', low: 10.1, high: 25.2 },
   { label: 'Fees of Argentine professionals (one per patron, USD 30,000 per season)', low: 33.6, high: 84 },
 ];
 

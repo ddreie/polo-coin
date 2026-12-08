@@ -11,7 +11,7 @@ const GROUPS = [
     id: 'players', title: 'Professional players', role: 'They receive',
     pain: 'Argentine professionals play the season in the US in winter and in Europe in summer. Their fees are agreed in dollars, but bank wires take days and arrive with deductions.',
     gain: ['Paid in US dollars within minutes', 'Receiving is free', 'Keep PC or cash out 1:1 through the payout partner', 'Request a fee with one click'],
-    figure: ['280–1,400', 'Argentine professionals play abroad'],
+    figure: ['560–1,400', 'Argentine professionals play abroad'],
   },
   {
     id: 'breeders', title: 'Breeders', role: 'They receive',
@@ -23,7 +23,7 @@ const GROUPS = [
     id: 'grooms', title: 'Grooms', role: 'They receive and send',
     pain: 'Many grooms follow their players abroad for the season and send half of their wages home. Fixed bank fees eat a large share of small transfers.',
     gain: ['Wages paid straight into a wallet', 'Free transfers to family in Argentina', 'Cash out in dollars when needed'],
-    figure: ['USD 7.6–25 m', 'sent home by grooms each year'],
+    figure: ['USD 10.1–25 m', 'sent home by grooms each year'],
   },
 ];
 
