@@ -16,7 +16,7 @@ const ACCOUNTS: { id: Acct; label: string; note: string }[] = [
     note: 'Mark-ups are applied only to banks of the same account currency. Cheapest: Deutsche Bank at USD 2,000, UBS at USD 10,000. Most expensive: BBVA. Mark-ups: CHF 3.1%, EUR 3.7–4.7% (Du et al., 2026), GBP 3.55–3.7% (Lloyds, HSBC)' },
   { id: 'usd', label: 'USD', note: 'No conversion from a US dollar account, so only the OUR fee applies' },
 ];
-const PC_FEE = 0.015;
+const PC_FEE = 0.01;
 const WISE_LIMIT = 18000;
 
 /** OUR fees are mostly fixed, so their share falls with the amount: interpolate on a log scale between the two measurements. */
@@ -29,8 +29,8 @@ const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 export default function Pricing() {
   return (
     <Notes ids={['du2026', 'wise_b', 'circle2025']}>
-      <PageHero eyebrow="Pricing" title="One fee. 1.5%. Nothing hidden."
-        lede="You pay 1.5% when you buy Polo Coin. Currency conversion, every payment and the cash-out in Argentina are included.">
+      <PageHero eyebrow="Pricing" title="One fee. 1%. Nothing hidden."
+        lede="You pay 1% when you buy Polo Coin. Currency conversion, every payment and the cash-out in Argentina are included.">
         <ButtonLink to="/login" variant="accent">Try it in the demo</ButtonLink>
       </PageHero>
 
@@ -40,8 +40,8 @@ export default function Pricing() {
 
       <Section tone="cream" title="What is included">
         <div className="grid-3">
-          <Card title="Buying PC: 1.5%">
-            <p>Paid once, in your own currency. Covers the conversion into US dollars at near-wholesale rates and the later cash-out. 0.5% of the payment goes to the payout partner in Argentina.</p>
+          <Card title="Buying PC: 1%">
+            <p>Paid once, in your own currency. Covers the conversion into US dollars at near-wholesale rates and the later cash-out. Half of it goes to the payout partner in Argentina.</p>
           </Card>
           <Card title="Payments: free">
             <p>Sending and receiving PC costs nothing, however often. Players, breeders and grooms receive the full amount.</p>
@@ -60,8 +60,8 @@ export default function Pricing() {
       <Section tone="cream" title="How Polo Coin earns money">
         <div className="split">
           <p>
-            Two revenue streams. First, the 1.5% purchase fee. 0.5% goes to the payout partner and 1.0% stays with Polo Coin. The European banks earn
-            the conversion spread, which Polo Coin pays from its 1.0%. Second, interest on the reserve: 70% of it is invested in US Treasury bills with up to 93
+            Two revenue streams. First, the 1% purchase fee, half of which goes to the payout partner. The European banks earn
+            the conversion spread, which Polo Coin pays from its half. Second, interest on the reserve: 70% of it is invested in US Treasury bills with up to 93
             days to maturity. At a yield of about 4.2%, every dollar in the reserve earns roughly 2.9% a year.
             As required by MiCA, this interest is not passed on to coin holders. Circle, the issuer of USDC, earns almost all of its revenue this way.<Cite id="circle2025" />
           </p>
@@ -124,7 +124,7 @@ function Calculator() {
       <p className="calc-result">
         {saveHigh > 0
           ? <>On this payment you save <strong>USD {money0(a * saveLow)}–{money0(a * saveHigh)}</strong> ({pct(saveLow)}–{pct(saveHigh)} points) compared with a bank wire.</>
-          : <>From a US dollar account, large payments by bank wire can be cheaper than 1.5%. Polo Coin still arrives within minutes and offers escrow.</>}
+          : <>From a US dollar account, large payments by bank wire can be cheaper than 1%. Polo Coin still arrives within minutes and offers escrow.</>}
       </p>
       <p className="muted small">
         Bank cost = OUR fee (all charges paid by the sender) + exchange-rate mark-up. {m.note}. Mark-ups exclude wire fees, so real

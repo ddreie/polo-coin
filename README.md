@@ -25,7 +25,7 @@ In der Wallet kann man oben rechts die Rolle wechseln und die Sprache (EN/ES) um
 
 | Vorgang | Wirkung | Gebühr |
 |---|---|---|
-| Kauf (Mint) | USD vom Bankkonto in die Reserve, gleich viel PC wird ausgegeben | 1.5% zusätzlich in USD, davon 1.0% an Treasury, 0.5% an Payout Partner |
+| Kauf (Mint) | USD vom Bankkonto in die Reserve, gleich viel PC wird ausgegeben | 1% zusätzlich in USD, 50% an Treasury, 50% an Partnerbank |
 | Transfer | PC von Wallet zu Wallet, sofort | keine |
 | Zahlungsanforderung | Spieler/Breeder/Tierärztin fordert Betrag an, Zahler bezahlt per Klick (normaler Transfer) | keine |
 | Escrow | PC des Käufers gehen in die Contract-Wallet; die genannte Tierärztin meldet «bestanden» (→ an Verkäufer) oder «nicht bestanden» (→ zurück an Käufer); der Verkäufer muss den Escrow inkl. Tierärztin zuerst akzeptieren (oder ablehnen → Rückerstattung); der Käufer kann nur vor der Annahme abbrechen; ohne Annahme bzw. ohne Meldung innert je 14 Tagen geht das Geld automatisch zurück an den Käufer | keine |

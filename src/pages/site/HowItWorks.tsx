@@ -33,7 +33,7 @@ export default function HowItWorks() {
       <Section tone="cream" title="Three things you can do with a coin">
         <div className="grid-3">
           <Card title="Buy (mint)">
-            <p>US dollars go into the reserve and the same amount of PC is created in your wallet. This is the only moment you pay a fee: 1.5%, covering currency conversion and the later cash-out.</p>
+            <p>US dollars go into the reserve and the same amount of PC is created in your wallet. This is the only moment you pay a fee: 1%, covering currency conversion and the later cash-out.</p>
           </Card>
           <Card title="Pay (transfer)">
             <p>PC moves from your wallet to any identified wallet within minutes, on weekends too. Free, final, and recorded as a block in the ledger. Add a reference like “Tournament fee, Gstaad”.</p>
@@ -59,7 +59,7 @@ export default function HowItWorks() {
           </div>
           <dl className="vs">
             <div><dt>Bank wire (SWIFT)</dt><dd>1–3 days, 3.4–6.6% cost</dd></div>
-            <div className="vs-pc"><dt>Polo Coin</dt><dd>Minutes, 1.5% once</dd></div>
+            <div className="vs-pc"><dt>Polo Coin</dt><dd>Minutes, 1% once</dd></div>
           </dl>
         </div>
       </Section>

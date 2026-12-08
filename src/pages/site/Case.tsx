@@ -15,17 +15,17 @@ const CANVAS: { area: string; title: string; items: string[] }[] = [
   { area: 'kp', title: 'Key partners', items: ['Custodian bank (reserve)', 'European partner banks (conversion)', 'Argentine payout partner (PSAV)', 'Blockchain infrastructure', 'Associations, clubs, tournament organisers', 'Veterinarians'] },
   { area: 'ka', title: 'Key activities', items: ['Issuing and redeeming coins', 'KYC and AML checks', 'Reserve management', 'App and smart contracts', 'Community building'] },
   { area: 'kr', title: 'Key resources', items: ['Licences: FINMA (Switzerland), MiCA (EU)', 'USD reserve', 'Wallet and contract platform', 'Network in the polo community'] },
-  { area: 'vp', title: 'Value propositions', items: ['1.5% instead of 3.4–6.6%', 'Minutes instead of days, 24/7', 'Full cost known up front', 'Escrow for horse purchases', 'Win bonus paid automatically'] },
+  { area: 'vp', title: 'Value propositions', items: ['1% instead of 3.4–6.6%', 'Minutes instead of days, 24/7', 'Full cost known up front', 'Escrow for horse purchases', 'Win bonus paid automatically'] },
   { area: 'cr', title: 'Customer relationships', items: ['Personal onboarding for patrons', 'Self-service app, in Spanish for recipients', 'Community and referrals'] },
   { area: 'ch', title: 'Channels', items: ['Tournaments: St. Moritz, Gstaad, Sotogrande, Palermo', 'Clubs and associations', 'App and website'] },
   { area: 'cs', title: 'Customer segments', items: ['Payers: patrons in Switzerland and the EU, later the UK and the US', 'Recipients: professionals, breeders, grooms'] },
   { area: 'co', title: 'Cost structure', items: ['Compliance and licensing', 'Technology', 'Conversion spread of the European banks', 'Tournament marketing and staff', 'Fixed costs of about CHF 500,000 a year'] },
-  { area: 'rs', title: 'Revenue streams', items: ['1.5% purchase fee, 0.5% of it to the payout partner', 'Interest on the reserve, about 2.9% a year per dollar'] },
+  { area: 'rs', title: 'Revenue streams', items: ['1% purchase fee, half of it to the payout partner', 'Interest on the reserve, about 2.9% a year per dollar'] },
 ];
 
 const COMPETITORS = ['Bank wire (SWIFT)', 'Wise', 'Stablecoins via exchange', 'Polo Coin'];
 const COMPARE: [string, string[]][] = [
-  ['Cost', ['3.4–6.6%', 'low', 'depends on exchanges', '1.5% once']],
+  ['Cost', ['3.4–6.6%', 'low', 'depends on exchanges', '1% once']],
   ['Arrives', ['1–3 days', 'up to 3 days', 'minutes', 'minutes']],
   ['Paid out in', ['USD', 'pesos only', 'USD stablecoin', 'USD via payout partner']],
   ['Amount limit', ['none', 'USD 18,000 a month', 'depends on exchange', 'none after KYC']],
@@ -35,7 +35,7 @@ const COMPARE: [string, string[]][] = [
 ];
 
 const SWOT = [
-  { key: 's', title: 'Strengths', items: ['1.5% all-inclusive fee, conversion and redemption included', 'Payout in US dollars, transfers within minutes and 24/7', 'Escrow and win bonus designed for polo', 'Supervised issuer, identified wallets, transparent reserve'] },
+  { key: 's', title: 'Strengths', items: ['1% all-inclusive fee, conversion and redemption included', 'Payout in US dollars, transfers within minutes and 24/7', 'Escrow and win bonus designed for polo', 'Supervised issuer, identified wallets, transparent reserve'] },
   { key: 'w', title: 'Weaknesses', items: ['Core polo market below the break-even volume', 'Dependence on a few partners, above all the payout partner', 'Own licences still to be obtained, no track record', 'Chicken-and-egg problem of a two-sided payment network'] },
   { key: 'o', title: 'Opportunities', items: ['High demand for dollar instruments in Argentina', 'More legal certainty through FinIA, MiCA and the GENIUS Act', 'Argentine banks as direct partners once the BCRA lifts its ban', 'Further payments, corridors and equestrian sports'] },
   { key: 't', title: 'Threats', items: ['Delay of the FinIA revision and thus of the Swiss licence', 'Falling US interest rates reduce the interest income', 'Run on the reserve if many holders redeem at once', 'Key patrons or clubs reject Polo Coin, and the network effect turns negative'] },
@@ -142,9 +142,9 @@ export default function Case() {
       <Section id="economics" tone="cream" title={<><span className="sec-n">6</span>The economics</>}>
         <div className="split">
           <p className="band-intro">
-            Two revenue streams: the 1.5% purchase fee and interest on the reserve. The model is fixed-cost intensive, so it
-            needs volume. With fixed costs of CHF 500,000 a year, Polo Coin breaks even at about USD 41 million a year, which
-            the core polo market reaches only with almost all of its payments. Polo Coin therefore starts as a beachhead and expands from there.
+            Two revenue streams: the 1% purchase fee and interest on the reserve. The model is fixed-cost intensive, so it
+            needs volume. With fixed costs of CHF 500,000 a year, the core polo market alone is not enough, which is why
+            Polo Coin starts as a beachhead and expands from there.
           </p>
           <ButtonLink to="/pricing#break-even">Open the break-even calculator</ButtonLink>
         </div>
