@@ -46,7 +46,7 @@ function Patron() {
       <Figures items={[
         [t('Payments sent'), String(sent.length)],
         [t('Volume paid'), `PC ${money0(vol)}`],
-        [t('Fees paid (1% on purchases)'), `USD ${money(fees)}`],
+        [t('Fees paid (1.5% on purchases)'), `USD ${money(fees)}`],
         [t('Saved vs. bank wire'), `USD ${money0(Math.max(0, saved))}`, t('Bank wire from a franc, euro or pound account, midpoint of the range in the seminar paper (3.4–6.6%)')],
       ]} />
     </section>
@@ -112,14 +112,15 @@ function Bank() {
   const { t } = useT();
   const red = txs.filter((t) => t.kind === 'redeem');
   const vol = red.reduce((s, t) => s + t.amount, 0);
-  const share = stats?.bank_share ?? 0.5;
+  const share = stats?.bank_share ?? 1 / 3;
+  const rate = stats?.fee_rate ?? 0.015;
   return (
     <section className="panel role">
       <h2>{t('Payout partner desk')}</h2>
       <Figures items={[
         [t('Cash-outs processed'), String(red.length)],
         [t('USD paid out'), `USD ${money0(vol)}`],
-        [t('Fee income'), `USD ${money(account.usd)}`, t('{s}% of the 1% purchase fee, for currency conversion', { s: share * 100 })],
+        [t('Fee income'), `USD ${money(account.usd)}`, t('{s}% of every purchase, from the {f}% purchase fee', { s: +(share * rate * 100).toFixed(2), f: +(rate * 100).toFixed(2) })],
         [t('Transactions on the network'), String(txs.length)],
       ]} />
       <p className="hint">{t('As the payout partner you see every transaction for AML monitoring and review KYC applications from Argentina.')}</p>

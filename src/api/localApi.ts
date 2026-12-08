@@ -7,8 +7,8 @@ import { blockHash, GENESIS_PREV, sha256Hex } from '../verify';
  * Data lives in localStorage of the current browser. Keep it in sync with the SQL rules.
  */
 const KEY = 'polo-coin-demo-v10';
-const FEE_RATE = 0.01;      // on every purchase of PC
-const BANK_SHARE = 0.5;
+const FEE_RATE = 0.015;      // on every purchase of PC
+const BANK_SHARE = 1 / 3;   // 0.5% of every purchase goes to the payout partner, 1.0% stays with the treasury
 const RESERVE_YIELD = 0.042;
 const CASH_SHARE = 0.3;
 
@@ -104,7 +104,7 @@ async function opBuy(s: State, acc: Stored, amount: number) {
   const fee = round2(amt * FEE_RATE);
   const bankFee = round2(fee * BANK_SHARE);
   if (acc.usd < amt + fee) {
-    throw new Error(`Insufficient USD balance: ${(amt + fee).toFixed(2)} needed incl. 1% fee, ${acc.usd.toFixed(2)} available.`);
+    throw new Error(`Insufficient USD balance: ${(amt + fee).toFixed(2)} needed incl. 1.5% fee, ${acc.usd.toFixed(2)} available.`);
   }
   acc.usd = round2(acc.usd - amt - fee);
   acc.pc = round2(acc.pc + amt);

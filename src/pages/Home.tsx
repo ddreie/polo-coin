@@ -26,7 +26,7 @@ export default function Home() {
           <h1>Pay your polo team in Argentina the same minute.</h1>
           <p className="home-lede">
             Patrons in Europe and the US pay players, breeders and grooms in Argentina by bank wire, at 3.4–6.6% in fees from a franc, euro or pound account
-            and several days of waiting.<Cite id="du2026" /> Polo Coin is backed 1:1 by US dollars. You pay 1% when you buy it.
+            and several days of waiting.<Cite id="du2026" /> Polo Coin is backed 1:1 by US dollars. You pay 1.5% when you buy it.
             Every payment after that is free and arrives within minutes.
           </p>
           <div className="hero-actions">
@@ -77,7 +77,7 @@ export default function Home() {
 
       <Section tone="cream" title="How a tournament payment works" intro="Three steps, from the patron’s bank account to dollars in Argentina.">
         <ol className="sequence">
-          <li><h3>Buy</h3><p>The patron buys Polo Coin with CHF, EUR, GBP or USD. The dollars go into the reserve, the same amount of PC is issued. Fee: 1%, once.</p></li>
+          <li><h3>Buy</h3><p>The patron buys Polo Coin with CHF, EUR, GBP or USD. The dollars go into the reserve, the same amount of PC is issued. Fee: 1.5%, once.</p></li>
           <li><h3>Pay</h3><p>PC moves from wallet to wallet within minutes, 24/7, without fees. Every payment is a block in a hash-chained ledger.</p></li>
           <li><h3>Use or cash out</h3><p>The player keeps PC as dollars, pays a breeder or groom with it, or cashes out through the payout partner, 1:1 and free.</p></li>
         </ol>
@@ -142,7 +142,7 @@ export default function Home() {
 }
 
 const AUDIENCES = [
-  { id: 'patrons', role: 'Pays', title: 'Patrons', text: 'Pay players, grooms and horses abroad for 1% instead of 3.4–6.6%, with the full cost known up front.' },
+  { id: 'patrons', role: 'Pays', title: 'Patrons', text: 'Pay players, grooms and horses abroad for 1.5% instead of 3.4–6.6%, with the full cost known up front.' },
   { id: 'players', role: 'Receives', title: 'Professionals', text: 'Get the tournament fee in US dollars within minutes, before the next chukka.' },
   { id: 'breeders', role: 'Receives', title: 'Breeders', text: 'Ship the horse knowing the price is already locked in escrow.' },
   { id: 'grooms', role: 'Receives and sends', title: 'Grooms', text: 'Receive wages and send savings home to the family without fixed bank fees.' },
@@ -152,7 +152,7 @@ const AUDIENCES = [
 function Race() {
   const [amount, setAmount] = useState(20000);
   const [run, setRun] = useState(0);
-  const pcFee = amount * 0.01;
+  const pcFee = amount * 0.015;
   const wireLow = amount * wireCost(amount, 'low');
   const wireHigh = amount * wireCost(amount, 'high');
 

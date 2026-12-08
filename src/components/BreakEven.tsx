@@ -3,8 +3,8 @@ import { money0 } from '../format';
 
 /** Assumptions from the seminar paper. */
 const CHF_USD = 1.21;          // exchange rate used in the paper's cost comparison
-const FEE = 0.01;              // purchase fee
-const BANK_SHARE = 0.5;        // part of the fee passed on to the payout partner
+const FEE = 0.015;             // purchase fee
+const BANK_SHARE = 1 / 3;      // part of the fee passed on to the payout partner (0.5% of 1.5%)
 const TBILL_SHARE = 0.7;       // part of the reserve in T-bills
 const YIELD = 0.042;           // 3-month T-bill yield
 const MARKET = [               // payment volumes from the paper, USD m per year
@@ -17,7 +17,7 @@ const fmtM = (usd: number) => `USD ${(usd / 1e6).toFixed(usd < 1e7 ? 1 : 0)} m`;
 /** Fee and interest income against fixed costs: what volume does Polo Coin need to break even? */
 export default function BreakEven() {
   const [volumeM, setVolumeM] = useState(50);      // USD m bought per year
-  const [days, setDays] = useState(30);            // average time a coin stays in circulation
+  const [days, setDays] = useState(60);            // average time a coin stays in circulation
   const [costsK, setCostsK] = useState(500);       // fixed costs, CHF thousand per year
 
   const V = volumeM * 1e6;
@@ -43,7 +43,7 @@ export default function BreakEven() {
 
       <table className="data-table">
         <tbody>
-          <tr><td>Fee income (1% purchase fee, half kept, half to the payout partner)</td><td className="num">USD {money0(feeIncome)}</td></tr>
+          <tr><td>Fee income (1.5% purchase fee, 1.0% kept, 0.5% to the payout partner)</td><td className="num">USD {money0(feeIncome)}</td></tr>
           <tr><td>Interest income (average reserve USD {money0(avgReserve)}, 70% in T-bills at 4.2%)</td><td className="num">USD {money0(interest)}</td></tr>
           <tr><td>Fixed costs (CHF {money0(costsK * 1000)} at 1 CHF = {CHF_USD} USD)</td><td className="num">− USD {money0(fixed)}</td></tr>
           <tr className="row-pc"><td><strong>Result per year</strong></td><td className="num"><strong>{result >= 0 ? '' : '− '}USD {money0(Math.abs(result))}</strong></td></tr>

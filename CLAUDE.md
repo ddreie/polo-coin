@@ -16,8 +16,7 @@ unless they write in another language; the website itself is in English.
 | Keep-alive | `.github/workflows/keepalive.yml` | Pings `api_ping` every 3 days so the free Supabase project never pauses. |
 | Offline mode | `src/api/localApi.ts` | `npm run dev:demo` runs the same rules in the browser without Supabase. Keep it in sync with the SQL rules. |
 
-Business rules (as in the paper): 1 PC = 1 USD; buying (mint) costs a 1% fee on top, paid in USD and split 50/50
-between treasury (`admin`) and payout partner (`bank`, a PSAV registered with the CNV); transfers, payment requests and cash-out (burn) are free.
+Business rules (as in the paper): 1 PC = 1 USD; buying (mint) costs a 1.5% fee on top, paid in USD and split 1.0% to the treasury (`admin`) and 0.5% to the payout partner (`bank`, a PSAV registered with the CNV); transfers, payment requests and cash-out (burn) are free.
 Escrow: buyer locks PC in the contract wallet (role `contract`) and proposes a verified vet (role `vet`); the seller must
 accept the escrow and the vet (`api_escrow_accept`) or decline it (refund); after acceptance the buyer can no longer
 cancel; the vet reports the examination and the contract pays the seller or refunds the buyer. Deadlines

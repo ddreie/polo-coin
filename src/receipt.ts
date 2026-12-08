@@ -42,7 +42,7 @@ export async function downloadReceipt(t: Tx, me: Account) {
     ['From', t.from_name ?? (t.kind === 'mint' ? 'Polo Coin reserve (new coins issued)' : '—')],
     ['To', t.to_name ?? '—'],
     ['Reference', t.memo ?? '—'],
-    ['Fee', t.fee ? `USD ${money(t.fee)} (1% purchase fee)` : 'None'],
+    ['Fee', t.fee ? `USD ${money(t.fee)} (1.5% purchase fee)` : 'None'],
     ['From wallet', t.from_wallet ?? '—'],
     ['To wallet', t.to_wallet ?? '—'],
     ['Transaction hash', t.tx_hash],

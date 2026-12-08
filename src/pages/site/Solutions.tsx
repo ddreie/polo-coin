@@ -4,7 +4,7 @@ const GROUPS = [
   {
     id: 'patrons', title: 'Patrons', role: 'They pay',
     pain: 'A patron finances a team: player fees, horses, grooms, transport. Paying Argentina from a franc, euro or pound account costs the wire fee plus a hidden exchange-rate mark-up of 3.1–4.7%.',
-    gain: ['1% once, conversion included, known before you pay', 'No US dollar account needed', 'Pay any player within minutes, also on match day', 'Escrow protects horse purchases'],
+    gain: ['1.5% once, conversion included, known before you pay', 'No US dollar account needed', 'Pay any player within minutes, also on match day', 'Escrow protects horse purchases'],
     figure: ['1,100–6,750', 'patrons worldwide pay abroad'],
   },
   {
@@ -53,7 +53,7 @@ export default function Solutions() {
 
       <Section tone="dark" title="And the institutions behind them" intro={<>A two-sided platform: payers only gain if recipients accept the coin. That is why only payers are charged.</>}>
         <div className="grid-3">
-          <div><h3>Banks and payout partner</h3><p>European banks convert currencies at near-wholesale rates and a custodian bank holds the reserve. A payout partner registered in Argentina pays out the dollars and receives half of the 1% fee.</p></div>
+          <div><h3>Banks and payout partner</h3><p>European banks convert currencies at near-wholesale rates and a custodian bank holds the reserve. A payout partner registered in Argentina pays out the dollars and receives 0.5% of every purchase, from the 1.5% fee.</p></div>
           <div><h3>Clubs and associations</h3><p>Give access to the community and lend their trust. Their members get cheaper, faster payments.</p></div>
           <div><h3>Tournament organisers</h3><p>Bring all groups together for weeks. The ideal place for a pilot, and later for entry fees and prize money.</p></div>
         </div>

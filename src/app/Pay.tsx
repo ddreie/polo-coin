@@ -104,7 +104,7 @@ function Buy() {
   const { t } = useT();
   const [v, setV] = useState('');
   const { busy, error, run } = useSubmit();
-  const rate = stats?.fee_rate ?? 0.01;
+  const rate = stats?.fee_rate ?? 0.015;
   const amt = Number(v) || 0;
   const fee = Math.round(amt * rate * 100) / 100;
   const maxBuy = Math.floor((account.usd / (1 + rate)) * 100) / 100;
@@ -131,7 +131,7 @@ function Buy() {
       </div>
       <dl className="summary">
         <div><dt>{t('You receive')}</dt><dd>PC {money(amt)}</dd></div>
-        <div><dt>{t('Fee (1%)')}</dt><dd>USD {money(fee)}</dd></div>
+        <div><dt>{t('Fee (1.5%)')}</dt><dd>USD {money(fee)}</dd></div>
         <div className="total"><dt>{t('You pay')}</dt><dd>USD {money(amt + fee)}</dd></div>
         {amt > 0 && <div className="compare"><dt>{t('Same payment by bank wire')}</dt><dd>USD {money0(amt * wireCost(amt, 'low'))}–{money0(amt * wireCost(amt, 'high'))}, {SWIFT.daysLow}–{SWIFT.daysHigh} days</dd></div>}
       </dl>

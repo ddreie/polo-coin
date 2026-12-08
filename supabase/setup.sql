@@ -131,8 +131,8 @@ create table polo.ledger (
 
 create table polo.config (
   id            boolean primary key default true check (id),
-  fee_rate      numeric not null default 0.01,   -- 1 % on every purchase of PC
-  bank_share    numeric not null default 0.5,    -- share of the fee for the payout partner
+  fee_rate      numeric not null default 0.015,  -- 1.5 % on every purchase of PC
+  bank_share    numeric not null default 0.333333333333, -- share of the fee for the payout partner (0.5 % of 1.5 %)
   reserve_yield numeric not null default 0.042,  -- yield on 3-month US Treasury bills
   cash_share    numeric not null default 0.30,   -- part of the reserve held as USD deposits (MiCA Art. 54)
   escrow_days   int     not null default 14,     -- vet report deadline, then the escrow refunds the buyer
@@ -482,7 +482,7 @@ begin
   perform 1 from polo.accounts where id in (p_id, v_bank, v_admin) order by id for update;
   select * into a from polo.accounts where id = p_id;
   if a.usd < v_amt + v_fee then
-    raise exception 'Insufficient USD balance: % needed incl. 1%% fee, % available.', v_amt + v_fee, a.usd;
+    raise exception 'Insufficient USD balance: % needed incl. 1.5%% fee, % available.', v_amt + v_fee, a.usd;
   end if;
   update polo.accounts set usd = usd - (v_amt + v_fee), pc = pc + v_amt where id = p_id;
   update polo.accounts set usd = usd + v_bank_fee where id = v_bank;
