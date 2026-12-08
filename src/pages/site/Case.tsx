@@ -8,7 +8,7 @@ const MARKET = [
   ['Argentine professionals', 'Receive fees for the seasons abroad', '560–1,400', 'players, 1,120–2,800 contracts a year at about USD 30,000 each (USD 34–84 m)'],
   ['Breeders', 'Sell polo horses abroad', '≈ 400', 'association members, 2,441 polo horses exported in 2023 (USD 13.1 m)'],
   ['Grooms', 'Receive wages and send savings home', '1,120–2,800', 'abroad, sending USD 10.1–25.2 m home a year'],
-  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'quantified volume of horses, grooms and player fees: USD 57–130 m a year'],
+  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'patrons at launch. Whole market incl. UK and US (horses, grooms, player fees): USD 57–130 m a year'],
 ];
 
 const CANVAS: { area: string; title: string; items: string[] }[] = [
