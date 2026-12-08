@@ -5,10 +5,10 @@ import { ButtonLink, PageHero, Section, Stat, Cite, Notes } from '../../ui';
 
 const MARKET = [
   ['Patrons', 'Pay players, grooms and horses abroad', '1,100–6,750', 'worldwide, 1,120–2,800 in Europe and the US'],
-  ['Argentine professionals', 'Receive fees for the seasons abroad', '280–1,400', 'players, 560–2,800 contracts a year'],
+  ['Argentine professionals', 'Receive fees for the seasons abroad', '560–1,400', 'players, 1,120–2,800 contracts a year at about USD 30,000 each (USD 34–84 m)'],
   ['Breeders', 'Sell polo horses abroad', '≈ 400', 'association members, 2,441 polo horses exported in 2023 (USD 13.1 m)'],
   ['Grooms', 'Receive wages and send savings home', '840–2,800', 'abroad, sending USD 7.6–25 m home a year'],
-  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'quantified volume of horses and grooms: USD 21–46 m a year'],
+  ['Market at launch', 'Patrons in Switzerland and the EU', '280–710', 'quantified volume of horses, grooms and player fees: USD 55–130 m a year'],
 ];
 
 const CANVAS: { area: string; title: string; items: string[] }[] = [
@@ -36,14 +36,14 @@ const COMPARE: [string, string[]][] = [
 
 const SWOT = [
   { key: 's', title: 'Strengths', items: ['1% all-inclusive fee, conversion and redemption included', 'Payout in US dollars, transfers within minutes and 24/7', 'Escrow and win bonus designed for polo', 'Supervised issuer, identified wallets, transparent reserve'] },
-  { key: 'w', title: 'Weaknesses', items: ['Core polo market below the break-even volume', 'Dependence on a few partners, above all the payout partner', 'Own licences still to be obtained, no track record', 'Chicken-and-egg problem of a two-sided payment network'] },
+  { key: 'w', title: 'Weaknesses', items: ['Break-even only reached with a large share of the polo market', 'Dependence on a few partners, above all the payout partner', 'Own licences still to be obtained, no track record', 'Chicken-and-egg problem of a two-sided payment network'] },
   { key: 'o', title: 'Opportunities', items: ['High demand for dollar instruments in Argentina', 'More legal certainty through FinIA, MiCA and the GENIUS Act', 'Argentine banks as direct partners once the BCRA lifts its ban', 'Further payments, corridors and equestrian sports'] },
   { key: 't', title: 'Threats', items: ['Delay of the FinIA revision and thus of the Swiss licence', 'Falling US interest rates reduce the interest income', 'Run on the reserve if many holders redeem at once', 'Key patrons or clubs reject Polo Coin, and the network effect turns negative'] },
 ];
 
 const TOWS = [
   ['SO', 'Use the high stablecoin acceptance in Argentina: free receipt and Spanish onboarding build the receiving side first.'],
-  ['WO', 'Treat the small core market as a beachhead and expand to player fees, other equestrian sports and new corridors.'],
+  ['WO', 'Treat the polo market as a beachhead and expand to club payments, other equestrian sports and new corridors.'],
   ['ST', 'Set escrow and community roots against cheaper generic stablecoins and Wise.'],
   ['WT', 'Work with more than one bank and keep a second payout partner ready, so that no single partner can stop the conversion or the redemption.'],
 ];
@@ -143,8 +143,9 @@ export default function Case() {
         <div className="split">
           <p className="band-intro">
             Two revenue streams: the 1% purchase fee and interest on the reserve. The model is fixed-cost intensive, so it
-            needs volume. With fixed costs of CHF 500,000 a year, the core polo market alone is not enough, which is why
-            Polo Coin starts as a beachhead and expands from there.
+            needs volume. With fixed costs of CHF 500,000 a year and coins held for 60 days, Polo Coin breaks even at about
+            USD 62 million a year. The polo market of USD 55–130 million covers this only with a large market share, which
+            is why Polo Coin starts as a beachhead and expands from there.
           </p>
           <ButtonLink to="/pricing#break-even">Open the break-even calculator</ButtonLink>
         </div>
