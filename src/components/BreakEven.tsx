@@ -62,7 +62,7 @@ export default function BreakEven() {
       <p className="muted small">
         {breakEven > coreHigh
           ? 'The core polo market alone does not cover the fixed costs. This is why Polo Coin starts as a beachhead and then adds player fees, club payments, other equestrian sports and further payment corridors.'
-          : `At these assumptions Polo Coin needs about ${Math.round((breakEven / coreHigh) * 100)}% of the core polo market to cover the fixed costs. This is why Polo Coin starts as a beachhead and then adds player fees, club payments, other equestrian sports and further payment corridors.`}
+          : 'At these assumptions the core polo market could cover the fixed costs.'}
         {' '}Fixed costs of CHF 500,000 are an assumption of the team (compliance, licensing, technology, staff, tournament marketing). Volumes are own estimates based on SAGyP and Infocampo.
       </p>
     </div>
