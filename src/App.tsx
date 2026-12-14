@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { SiteLayout } from './layouts';
 import AppShell from './app/AppShell';
 import Overview from './app/Overview';
@@ -65,6 +66,7 @@ export default function App() {
         </Routes>
         <ToastHost />
       </SessionProvider>
+      <Analytics />
     </BrowserRouter>
   );
 }
